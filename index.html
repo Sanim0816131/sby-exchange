@@ -1,80 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090c">
 <title>SBY EXCHANGE</title>
+
 <style>
-:root{--bg:#08090c;--panel:#141820;--panel2:#1b2029;--line:#303744;--gold:#d8b45a;--silver:#c8ced8;--muted:#929baa;--green:#35c991;--red:#f17680}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f6f7f9;font-family:Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}
-header{position:sticky;top:0;z-index:5;background:#090a0def;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1150px;margin:auto;padding:12px 17px;display:flex;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{width:39px;height:39px;border-radius:11px;background:linear-gradient(135deg,#f5e3a4,#b88d35);color:#111;display:grid;place-items:center;font-size:23px}
-.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:3px}
-.links{display:flex;gap:18px;margin-left:auto;color:#c4cad3;font-size:13px}.links a:hover{color:var(--gold)}
-.navbtn{border:1px solid var(--gold);color:var(--gold);padding:9px 13px;border-radius:8px}
-.wrap{max-width:1150px;margin:auto;padding:20px 17px 80px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin:15px 0 27px}
-.heroText,.auth,.panel,.market,.feature{background:linear-gradient(145deg,#191e27,#11151c);border:1px solid var(--line);border-radius:16px}
-.heroText{padding:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}
-h1{font-size:clamp(32px,5vw,53px);line-height:1.06;margin:15px 0}h1 span{color:var(--gold)}
-.desc{color:#adb5c1;line-height:1.7;font-size:14px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.pill,.tag{border:1px solid #4b515c;border-radius:30px;padding:7px 10px;font-size:11px;color:#d3d8df}
-.auth{padding:21px}.auth h2{font-size:21px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}
-.tabs{display:flex;background:#0b0e13;padding:4px;border-radius:9px;margin:16px 0}.tabs button{flex:1;background:none;border:0;color:#bdc3cd;padding:10px;border-radius:7px;font-weight:bold}.tabs .active{background:var(--gold);color:#17130a}
-label{display:block;color:#c1c7d0;font-size:12px;margin:10px 0}input{width:100%;padding:12px;margin-top:6px;border:1px solid #3a414d;background:#0b0e13;color:#fff;border-radius:8px}
-.primary,.secondary{width:100%;padding:12px;border-radius:8px;margin-top:11px;font-weight:bold;cursor:pointer}.primary{border:0;background:linear-gradient(100deg,#f0dc9c,#c59a3d);color:#15120a}.secondary{background:#1a2029;border:1px solid #464d58;color:white}
-.forgot{display:block;text-align:right;color:var(--gold);font-size:12px;margin-top:10px}.message{color:var(--gold);font-size:12px;min-height:18px;overflow-wrap:anywhere}
-.state{display:none;background:#102018;border:1px solid #315a45;border-radius:8px;padding:10px;color:#a9e4c4;font-size:12px;margin-top:10px}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:30px 0 13px}.sectionHead h2{font-size:21px;margin:0}.sectionHead p{color:var(--muted);font-size:12px;margin:5px 0 0}.tag{color:var(--gold);border-color:#6d592e;white-space:nowrap}
-.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.market{padding:15px}.coin{font-weight:bold}.symbol{color:var(--muted);font-size:11px;margin-left:5px}.price{font-size:19px;font-weight:bold;margin:13px 0 5px}.up{color:var(--green);font-size:12px}.down{color:var(--red);font-size:12px}
-.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.panel{padding:18px}.panel h3{margin:0 0 13px;font-size:16px}
-.chart{height:200px;border:1px solid #29313a;border-radius:10px;background:linear-gradient(#121b1b,#10141b);overflow:hidden}.chart svg{width:100%;height:100%}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.actions button{padding:12px;border:0;border-radius:8px;font-weight:bold}.buy{background:#174b39;color:#72e2b2}.sell{background:#56252d;color:#ff9da5}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2b3039;font-size:12px;color:#c6ccd5}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.feature{padding:16px}.feature b{display:block;margin:10px 0 6px;font-size:14px}.feature p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
-.note{color:#d8b45a;font-size:11px;line-height:1.6;margin-top:10px}.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:#858e9b;font-size:11px;line-height:1.7}
-.mobile{display:none}
-@media(max-width:780px){.links{display:none}.navbtn{margin-left:auto}.hero{grid-template-columns:1fr}.ticker{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:8;justify-content:space-around;background:#0b0d12f5;border-top:1px solid var(--line);padding:9px 2px calc(9px + env(safe-area-inset-bottom))}.mobile a{text-align:center;font-size:10px;color:#cbd0d8}.mobile span{display:block;font-size:17px;margin-bottom:3px}.wrap{padding:13px 12px 85px}}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#101a2b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#f0b90b}
+main{padding:18px;max-width:950px;margin:auto}
+.card{background:#111c2e;border:1px solid #25334a;border-radius:14px;padding:18px;margin:15px 0}
+h2{margin-top:5px}
+input{width:100%;padding:14px;margin:8px 0;background:#081222;color:white;border:1px solid #34445d;border-radius:8px}
+button{padding:13px;border:0;border-radius:8px;background:#f0b90b;color:#111;font-weight:bold;cursor:pointer}
+.primary{width:100%;margin-top:12px}
+.secondary{background:#263650;color:white}
+.tabs{display:flex;gap:10px}
+.tabs button{flex:1}
+.muted{color:#9eabc0;font-size:13px}
+#dashboard{display:none}
+#auth{max-width:430px;margin:35px auto}
+.market{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #263650}
+.green{color:#20c997}
+nav{display:flex;justify-content:space-around;gap:5px;flex-wrap:wrap;background:#101a2b;padding:15px}
+nav button{flex:1;min-width:65px;font-size:12px}
+.section{margin-top:20px}
+#message{color:#f0b90b;min-height:20px}
 </style>
 </head>
+
 <body>
-<header><nav class="nav">
-<a class="brand" href="#home"><span class="logo">S</span><span>SBY EXCHANGE<small>TRADE • EXCHANGE • GROW</small></span></a>
-<div class="links"><a href="#markets">Markets</a><a href="#trade">Trade</a><a href="#wallet">Wallet</a><a href="#p2p">P2P</a><a href="#ai">AI SMC</a></div>
-<a class="navbtn" href="#account">Login</a>
-</nav></header>
-<main class="wrap" id="home">
-<section class="hero">
-<div class="heroText"><div class="eyebrow">YOUR GATEWAY TO GLOBAL MARKETS</div>
-<h1>Trade smarter.<br><span>Move with confidence.</span></h1>
-<p class="desc">Explore crypto and forex markets, practice your strategies, and follow Smart Money Concepts from one mobile-friendly trading workspace.</p>
-<div class="pills"><span class="pill">₿ Crypto</span><span class="pill">↗ Forex</span><span class="pill">⇄ P2P</span><span class="pill">✦ AI SMC</span></div></div>
-<section class="auth" id="account"><h2 id="auth-title">Welcome to SBY</h2><p class="muted" id="auth-sub">Sign in or create your account</p>
-<div class="tabs"><button class="active" id="login-tab" type="button">Login</button><button id="signup-tab" type="button">Create account</button></div>
+
+<header>
+<div class="logo">SBY EXCHANGE 💱</div>
+<div class="muted">Secure Digital Exchange</div>
+</header>
+
+<main>
+
+<!-- LOGIN AND SIGNUP -->
+
+<div id="auth" class="card">
+
+<h2 id="auth-title">Welcome to SBY</h2>
+<p class="muted" id="auth-sub">Sign in to your account</p>
+
+<div class="tabs">
+<button id="login-tab">LOGIN</button>
+<button id="signup-tab" class="secondary">SIGN UP</button>
+</div>
+
 <form id="auth-form">
-<label>Email address<input id="email" type="email" placeholder="name@example.com" autocomplete="email" required></label>
-<label>Password<input id="password" type="password" placeholder="At least 6 characters" minlength="6" required></label>
-<button class="primary" id="submit-btn" type="submit">LOGIN</button></form>
-<a class="forgot" href="#" id="forgot">Forgot password?</a>
-<button class="secondary" id="google-btn" type="button">Continue with Google</button>
-<p class="message" id="message" role="status"></p><div class="state" id="account-state"></div>
-<button class="secondary" id="logout" type="button" style="display:none">Sign out</button>
-</section></section>
-<section id="markets"><div class="sectionHead"><div><h2>Market overview</h2><p>Illustrative sample prices. Live market data is not connected.</p></div><span class="tag">MARKET WATCH</span></div>
-<div class="ticker">
-<div class="market"><b>Bitcoin</b><span class="symbol">BTC/USDT</span><div class="price">$67,420.50</div><span class="up">+2.40% today</span></div>
-<div class="market"><b>Ethereum</b><span class="symbol">ETH/USDT</span><div class="price">$3,520.80</div><span class="up">+1.18% today</span></div>
-<div class="market"><b>EUR/USD</b><span class="symbol">FOREX</span><div class="price">1.08420</div><span class="down">−0.12% today</span></div>
-<div class="market"><b>GBP/USD</b><span class="symbol">FOREX</span><div class="price">1.27150</div><span class="up">+0.31% today</span></div>
-</div></section>
-<section id="trade"><div class="sectionHead"><div><h2>Trading workspace</h2><p>Practice interface only. No real orders are sent.</p></div><span class="tag">DEMO MODE</span></div>
-<div class="columns"><div class="panel"><h3>BTC / USDT <span class="symbol">Demo chart</span></h3><div class="chart"><svg viewBox="0 0 700 220" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b45a" stop-opacity=".3"/><stop offset="1" stop-color="#d8b45a" stop-opacity="0"/></linearGradient></defs><path d="M0 175 L45 160 L85 168 L125 125 L165 142 L205 112 L245 130 L285 88 L325 104 L365 72 L405 95 L445 60 L485 82 L525 43 L565 65 L605 35 L650 49 L700 20 L700 220 L0 220Z" fill="url(#fill)"/><path d="M0 175 L45 160 L85 168 L125 125 L165 142 L205 112 L245 130 L285 88 L325 104 L365 72 L405 95 L445 60 L485 82 L525 43 L565 65 L605 35 L650 49 L700 20" fill="none" stroke="#d8b45a" stroke-width="3"/></svg></div><div class="actions"><button class="buy" data-demo="BUY / LONG">BUY / LONG</button><button class="sell" data-demo="SELL / SHORT">SELL / SHORT</button></div><p class="note">Demo buttons only. No real trades, funds or orders are involved.</p></div>
-<div class="panel"><h3>Order book preview</h3><div class="row"><span>Sell</span><b class="down">67,430.20</b><span>0.42 BTC</span></div><div class="row"><span>Sell</span><b class="down">67,425.10</b><span>0.18 BTC</span></div><div class="row"><span>Buy</span><b class="up">67,418.70</b><span>0.31 BTC</span></div><div class="row"><span>Buy</span><b class="up">67,412.40</b><span>0.56 BTC</span></div><p class="note">Sample figures for layout preview only.</p></div></div></section>
-<section id="wallet"><div class="sectionHead"><div><h2>Wallet & services</h2><p>These features are placeholders, not active financial services.</p></div><span class="tag">NOT ENABLED</span></div>
-<div class="features"><div class="feature"><div>▣</div><b>Deposit</b><p>Will be added after approved payment and custody partnerships.</p></div><div class="feature"><div>⇧</div><b>Withdraw</b><p>Withdrawals are not available in this prototype.</p></div><div class="feature" id="p2p"><div>⇄</div><b>P2P marketplace</b><p>Listings and escrow are not connected.</p></div><div class="feature"><div>◈</div><b>On-chain assets</b><p>No blockchain deposit addresses are generated.</p></div></div></section>
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" placeholder="Password" minlength="6" required>
+<button class="primary" id="submit-btn" type="submit">LOGIN</button>
+</form>
+
+<button id="google-btn" class="primary secondary">
+Continue with Google
+</button>
+
+<p id="forgot" class="muted" style="text-align:center;cursor:pointer">
+Forgot password?
+</p>
+
+<p id="message"></p>
+
+</div>
+
+<!-- USER DASHBOARD -->
+
+<div id="dashboard">
+
+<div class="card">
+<h2>Welcome to SBY EXCHANGE</h2>
+<p class="muted" id="user-email"></p>
+<p class="green">Account successfully connected ✓</p>
+<button id="logout" class="secondary">LOG OUT</button>
+</div>
+
+<div class="card">
+<h2>My Accounts</h2>
+<div class="market">
+<span>Demo Account</span>
+<strong class="green">Available</strong>
+</div>
+<div class="market">
+<span>Live Account</span>
+<strong>Coming soon</strong>
+</div>
+<p class="muted">Live financial services require additional verification and secure infrastructure.</p>
+</div>
+
+<div class="card">
+<h2>Markets</h2>
+<div class="market"><span>BTC / USDT</span><strong>Market data pending</strong></div>
+<div class="market"><span>ETH / USDT</span><strong>Market data pending</strong></div>
+<div class="market"><span>BNB / USDT</span><strong>Market data pending</strong></div>
+<div class="market"><span>XAU / USD</span><strong>Market data pending</strong></div>
+</div>
+
+<div class="card section" id="trade">
+<h2>Trading</h2>
+<p class="muted">Demo trading interface preview.</p>
+<button onclick="demo('Long')">LONG</button>
+<button onclick="demo('Short')" class="secondary">SHORT</button>
+</div>
+
+<div class="card section" id="wallet">
+<h2>Wallet</h2>
+<button onclick="demo('Deposit')">DEPOSIT</button>
+<button onclick="demo('Withdraw')" class="secondary">WITHDRAW</button>
+<p class="muted">Wallet functions are not connected to real funds.</p>
+</div>
+
+<div class="card section" id="p2p">
+<h2>P2P Market</h2>
+<p class="muted">Peer-to-peer marketplace coming soon.</p>
+</div>
+
+<div class="card section" id="ai">
+<h2>AI SMC Agent ✦</h2>
+<p class="muted">Smart Money Concepts trading assistant coming soon.</p>
+</div>
+
+</div>
+</main>
+
+<nav>
+<button onclick="go('dashboard')">Home</button>
+<button onclick="go('trade')">Trade</button>
+<button onclick="go('wallet')">Wallet</button>
+<button onclick="go('p2p')">P2P</button>
+<button onclick="go('ai')">AI SMC</button>
+</nav>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithRedirect,
+getRedirectResult,
+sendPasswordResetEmail,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
+authDomain: "sby-exchange.firebaseapp.com",
+projectId: "sby-exchange",
+storageBucket: "sby-exchange.firebasestorage.app",
+messagingSenderId: "1091141496879",
+appId: "1:109114149687:web:643deeb6b56095cdf256da",
+measurementId: "G-MTBW8MEQH5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const el = id => document.getElementById(id);
+let mode = "login";
+
+function say(message){
+el("message").textContent = message;
+}
+
+function setMode(newMode){
+mode = newMode;
+
+el("auth-title").textContent =
+mode === "login" ? "Welcome to SBY" : "Create your SBY account";
+
+el("auth-sub").textContent =
+mode === "login" ? "Sign in to your account" : "Register with your email";
+
+el("submit-btn").textContent =
+mode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+
+el("forgot").style.display =
+mode === "login" ? "block" : "none";
+
+el("login-tab").className =
+mode === "login" ? "" : "secondary";
+
+el("signup-tab").className =
+mode === "signup" ? "" : "secondary";
+
+say("");
+}
+
+el("login-tab").onclick = () => setMode("login");
+el("signup-tab").onclick = () => setMode("signup");
+
+el("auth-form").addEventListener("submit", async e => {
+e.preventDefault();
+
+const email = el("email").value.trim();
+const password = el("password").value;
+
+say("Please wait...");
+
+try {
+if(mode === "signup"){
+await createUserWithEmailAndPassword(auth,email,password);
+}else{
+await signInWithEmailAndPassword(auth,email,password);
+}
+say("Successful!");
+} catch(error){
+say(error.message);
+}
+});
+
+el("google-btn").onclick = async () => {
+try{
+await signInWithRedirect(auth,provider);
+}catch(error){
+say(error.message);
+}
+};
+
+getRedirectResult(auth).catch(error => say(error.message));
+
+el("forgot").onclick = async () => {
+const email = el("email").value.trim();
+
+if(!email){
+say("Enter your email address first.");
+return;
+}
+
+try{
+await sendPasswordResetEmail(auth,email);
+say("Password reset email sent.");
+}catch(error){
+say(error.message);
+}
+};
+
+el("logout").onclick = async () => {
+try{
+await signOut(auth);
+}catch(error){
+say(error.message);
+}
+};
+
+onAuthStateChanged(auth,user => {
+if(user){
+el("auth").style.display = "none";
+el("dashboard").style.display = "block";
+el("user-email").textContent = user.email || "Google user";
+}else{
+el("auth").style.display = "block";
+el("dashboard").style.display = "none";
+}
+});
+
+window.demo = function(action){
+alert(action + " is currently demo-only. No real transaction was made.");
+};
+
+window.go = function(id){
+if(id === "dashboard"){
+window.scrollTo({top:0,behavior:"smooth"});
+return;
+}
+const target = el(id);
+if(target){
+target.scrollIntoView({behavior:"smooth"});
+}else{
+alert("Please log in to access this section.");
+}
+};
+
+setMode("login");
+
+</script>
+</body>
+</html>
+ent and custody partnerships.</p></div><div class="feature"><div>⇧</div><b>Withdraw</b><p>Withdrawals are not available in this prototype.</p></div><div class="feature" id="p2p"><div>⇄</div><b>P2P marketplace</b><p>Listings and escrow are not connected.</p></div><div class="feature"><div>◈</div><b>On-chain assets</b><p>No blockchain deposit addresses are generated.</p></div></div></section>
 <section id="ai"><div class="sectionHead"><div><h2>AI SMC assistant</h2><p>Strategy tools preview, not an automated trading system.</p></div><span class="tag">COMING SOON</span></div>
 <div class="features"><div class="feature"><div>⌁</div><b>Market structure</b><p>BOS and CHoCH study tools.</p></div><div class="feature"><div>▤</div><b>Order blocks</b><p>Potential supply and demand zones.</p></div><div class="feature"><div>◫</div><b>Fair value gaps</b><p>FVG study and chart annotations.</p></div><div class="feature"><div>◎</div><b>Liquidity</b><p>Liquidity sweep and risk-planning tools.</p></div></div></section>
 <footer class="footer">© 2026 SBY EXCHANGE. All rights reserved.<br>Prototype only. Displayed prices are illustrative, not live quotes. Trading, deposits, withdrawals, custody and P2P are not enabled. Do not send funds to this website.</footer>

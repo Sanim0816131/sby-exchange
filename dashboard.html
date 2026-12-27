@@ -278,7 +278,26 @@ let currentPair="BTC/USDT";
 let currentTimeframe="15m";
 let indicators={vol:true,ema:false,sma:false,bb:false,rsi:false,macd:false};
 let candleData=[];
+let spotChartParent=null;
+let spotChartNext=null;
 
+function moveSharedChart(id){
+ const panel=document.getElementById('sharedTradingChart');
+ const mount=document.getElementById('futuresChartMount');
+
+ if(!spotChartParent){
+  spotChartParent=panel.parentNode;
+  spotChartNext=panel.nextSibling;
+ }
+
+ if(id==='futures'){
+  mount.appendChild(panel);
+ }
+
+ if(id==='trade'){
+  spotChartParent.insertBefore(panel,spotChartNext);
+ }
+                }
 function go(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id);

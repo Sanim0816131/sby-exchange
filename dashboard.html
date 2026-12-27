@@ -488,5 +488,65 @@ try{
  console.error(error);
 }
 </script>
+ <style>
+#sbyMenu{
+position:fixed;top:0;left:-310px;width:290px;height:100%;
+background:#101820;color:white;z-index:99999;
+padding:22px;box-sizing:border-box;overflow-y:auto;
+transition:left .3s;box-shadow:5px 0 20px #0008
+}
+#sbyMenu.open{left:0}
+#sbyMenu h2{color:#f0b90b}
+#sbyMenu h3{color:#f0b90b;font-size:13px;margin-top:24px}
+#sbyMenu a{
+display:block;color:white;text-decoration:none;
+padding:12px 8px;border-bottom:1px solid #ffffff18
+}
+#sbyMenu a:active{background:#263746}
+#sbyOverlay{
+display:none;position:fixed;inset:0;background:#0009;
+z-index:99998
+}
+#sbyOverlay.open{display:block}
+</style>
+
+<div id="sbyOverlay" onclick="toggleMenu()"></div>
+
+<aside id="sbyMenu">
+<h2>SBY EXCHANGE</h2>
+<p>Customer Account Menu</p>
+
+<h3>MY ACCOUNT</h3>
+<a href="#profile">My Profile</a>
+<a href="#profile">Personal Information</a>
+<a href="#kyc">KYC Verification</a>
+<a href="#history">Account History</a>
+
+<h3>SECURITY CENTER</h3>
+<a href="#security">Security Center</a>
+<a href="#security">Two-Factor Authentication</a>
+<a href="#security">Email Verification</a>
+<a href="#security">Phone Verification</a>
+<a href="#security">Change Password</a>
+<a href="#security">Login Devices</a>
+<a href="#security">Login History</a>
+
+<h3>ASSETS & SERVICES</h3>
+<a href="#wallet">Wallet & Assets</a>
+<a href="#wallet">Deposit & Withdrawal History</a>
+<a href="#orders">Orders & Transactions</a>
+<a href="#notifications">Notifications</a>
+<a href="#support">Help & Support</a>
+<a href="#" onclick="if(confirm('Log out?')){if(window.auth){auth.signOut().then(()=>location.href='index.html')}else{location.href='index.html'}}">Log Out</a>
+
+<a href="#" onclick="toggleMenu()">✕ Close Menu</a>
+</aside>
+
+<script>
+window.toggleMenu = function(){
+document.getElementById('sbyMenu').classList.toggle('open');
+document.getElementById('sbyOverlay').classList.toggle('open');
+};
+</script>
 </body>
 </html>

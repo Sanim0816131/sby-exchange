@@ -1,1 +1,185 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>SBY EXCHANGE | Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
+header{background:#111a2b;border-bottom:1px solid #293750;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:bold;color:#f4b942;letter-spacing:1px}
+.avatar{background:#263650;padding:10px;border-radius:50%}
+main{max-width:1100px;margin:auto;padding:20px}
+.muted{color:#8997ad;font-size:13px}
+h2{font-size:24px;margin:12px 0}
+h3{font-size:17px;margin-top:0}
+.balance{background:linear-gradient(120deg,#193454,#111a2b);border:1px solid #34465e;border-radius:16px;padding:23px;margin:22px 0}
+.balance h1{font-size:34px;color:#f4b942;margin:13px 0}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.action{background:#17243a;border:1px solid #344057;border-radius:12px;text-align:center;padding:17px 4px;cursor:pointer;font-size:12px}
+.action span{display:block;font-size:23px;margin-bottom:9px}
+.section{background:#111a2b;border:1px solid #293750;border-radius:13px;padding:18px;margin:18px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:300px;font-size:13px}
+td,th{padding:14px 7px;text-align:left;border-bottom:1px solid #293750}
+th{color:#8997ad}
+.green{color:#20c997}
+.red{color:#ff6b75}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#111a2b;border-top:1px solid #293750;display:flex;justify-content:space-around;padding:12px 2px;z-index:5}
+nav a{color:#aab5c8;text-decoration:none;font-size:11px;text-align:center}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+.logout{border:1px solid #f4b942;color:#f4b942;background:transparent;border-radius:8px;padding:10px 13px;cursor:pointer}
+button{font-family:inherit}
+#loading{position:fixed;inset:0;background:#080d18;display:flex;align-items:center;justify-content:center;z-index:20}
+.notice{font-size:12px;color:#8997ad;line-height:1.7}
+@media(min-width:700px){main{padding:35px}.actions{gap:16px}}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Checking secure account...</div>
+
+<header>
+<div class="brand">◆ SBY EXCHANGE</div>
+<div class="avatar">👤</div>
+</header>
+
+<main>
+
+<h2>Dashboard</h2>
+<p class="muted">Welcome to your trading account.</p>
+
+<div class="balance">
+<p class="muted">Estimated Account Balance</p>
+<h1>$0.00</h1>
+<p class="muted">Display balance only — wallet not connected.</p>
+</div>
+
+<div class="actions">
+<div class="action" onclick="showFeature('Deposit')"><span>↓</span>Deposit</div>
+<div class="action" onclick="showFeature('Withdraw')"><span>↑</span>Withdraw</div>
+<div class="action" onclick="showFeature('Trade')"><span>↗</span>Trade</div>
+<div class="action" onclick="showFeature('P2P')"><span>⇄</span>P2P</div>
+</div>
+
+<div class="section">
+<h3>Account Information</h3>
+<p class="muted">Logged in as:</p>
+<p id="userEmail">Loading account...</p>
+<p id="userName" class="muted"></p>
+<p class="notice">Your account is authenticated with Firebase.</p>
+</div>
+
+<div class="section" id="markets">
+<h3>Market Overview</h3>
+<p class="notice">Sample prices only. Live exchange market data is not connected.</p>
+<table>
+<tr><th>Asset</th><th>Price</th><th>24h Change</th></tr>
+<tr><td>BTC/USDT</td><td>Sample</td><td class="green">+2.4%</td></tr>
+<tr><td>ETH/USDT</td><td>Sample</td><td class="green">+1.8%</td></tr>
+<tr><td>BNB/USDT</td><td>Sample</td><td class="red">-0.5%</td></tr>
+<tr><td>SOL/USDT</td><td>Sample</td><td class="green">+3.1%</td></tr>
+</table>
+</div>
+
+<div class="section" id="trade">
+<h3>Trading</h3>
+<p class="muted">Spot and Futures trading interface.</p>
+<p class="notice">Trading is not active yet. Secure matching and execution infrastructure must be connected before real trading.</p>
+</div>
+
+<div class="section" id="wallet">
+<h3>My Wallet</h3>
+<p class="muted">Your wallet assets will appear here.</p>
+<p class="notice">Deposits and withdrawals are disabled until secure wallet and payment infrastructure is implemented.</p>
+</div>
+
+<div class="section">
+<h3>Account Security</h3>
+<p>🔐 Firebase Authentication: Connected</p>
+<p>🛡️ Two-factor authentication: Not configured</p>
+</div>
+
+<div class="section">
+<h3>Account</h3>
+<button class="logout" onclick="logout()">Sign Out</button>
+</div>
+
+</main>
+
+<nav>
+<a href="dashboard.html"><span>⌂</span>Home</a>
+<a href="#markets"><span>▥</span>Markets</a>
+<a href="#trade"><span>↗</span>Trade</a>
+<a href="#wallet"><span>▣</span>Wallet</a>
+<a href="#" onclick="logout()"><span>⇥</span>Logout</a>
+</nav>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey:"AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
+authDomain:"sby-exchange.firebaseapp.com",
+projectId:"sby-exchange",
+storageBucket:"sby-exchange.firebasestorage.app",
+messagingSenderId:"1091141496879",
+appId:"1:1091141496879:web:643deeb6b56095cdf256da",
+measurementId:"G-MTBW8MEQH5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const loading = document.getElementById("loading");
+
+onAuthStateChanged(auth,(user)=>{
+
+if(!user){
+window.location.replace("index.html");
+return;
+}
+
+document.getElementById("userEmail").textContent =
+user.email || "Email unavailable";
+
+document.getElementById("userName").textContent =
+user.displayName ? "Name: "+user.displayName : "";
+
+loading.style.display="none";
+
+});
+
+window.logout = async function(){
+
+try{
+await signOut(auth);
+window.location.replace("index.html");
+}catch(error){
+alert("Logout error: "+error.message);
+}
+
+};
+
+window.showFeature = function(name){
+alert(name+" service is not connected yet.");
+};
+
+</script>
+
+</body>
+</html>
+

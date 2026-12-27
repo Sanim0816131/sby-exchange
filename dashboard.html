@@ -635,6 +635,34 @@ function sbyLiveDeposit(){
  'Live deposits are locked. A verified payment provider and secure backend must be connected first.';
 }
 </script>
+<script>
+const SBY_SUPABASE_URL = "https://ihvzsmmhizhmyyxxumzx.supabase.co";
+const SBY_SUPABASE_KEY = "sb_publishable_NGEZxcrfgHwD6WiLlgg8AQ_Ymf5rqkW";
 
+const sbySupabase = window.supabase.createClient(
+  SBY_SUPABASE_URL,
+  SBY_SUPABASE_KEY
+);
+
+const status = document.createElement("div");
+status.style.cssText =
+  "position:fixed;top:75px;right:8px;z-index:99999;background:#111827;color:white;padding:9px;border-radius:8px;font-size:12px;";
+status.textContent = "Connecting to SBY database...";
+document.body.appendChild(status);
+
+sbySupabase
+  .from("markets")
+  .select("symbol")
+  .eq("active", true)
+  .then(({ data, error }) => {
+    if (error) {
+      status.textContent = "Database connection error";
+      console.error(error);
+    } else {
+      status.textContent =
+        "SBY DATABASE CONNECTED • " + data.length + " markets";
+    }
+  });
+</script>
 </body>
 </html>

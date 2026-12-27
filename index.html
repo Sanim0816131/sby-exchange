@@ -3,323 +3,82 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SBY EXCHANGE</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBY EXCHANGE | Login</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#101a2b;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#f0b90b}
-main{padding:18px;max-width:950px;margin:auto}
-.card{background:#111c2e;border:1px solid #25334a;border-radius:14px;padding:18px;margin:15px 0}
-h2{margin-top:5px}
-input{width:100%;padding:14px;margin:8px 0;background:#081222;color:white;border:1px solid #34445d;border-radius:8px}
-button{padding:13px;border:0;border-radius:8px;background:#f0b90b;color:#111;font-weight:bold;cursor:pointer}
-.primary{width:100%;margin-top:12px}
-.secondary{background:#263650;color:white}
-.tabs{display:flex;gap:10px}
-.tabs button{flex:1}
-.muted{color:#9eabc0;font-size:13px}
-#dashboard{display:none}
-#auth{max-width:430px;margin:35px auto}
-.market{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #263650}
-.green{color:#20c997}
-nav{display:flex;justify-content:space-around;gap:5px;flex-wrap:wrap;background:#101a2b;padding:15px}
-nav button{flex:1;min-width:65px;font-size:12px}
-.section{margin-top:20px}
-#message{color:#f0b90b;min-height:20px}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:410px}
+.logo{text-align:center;margin-bottom:30px}
+.logo-icon{width:65px;height:65px;border-radius:18px;background:linear-gradient(135deg,#f5b942,#e98b19);color:#101827;display:inline-flex;align-items:center;justify-content:center;font-size:27px;font-weight:900}
+.logo h1{font-size:25px;margin:12px 0 5px;letter-spacing:2px}
+.logo p{color:#8b98ad;font-size:13px}
+.card{background:#111a2b;border:1px solid #26334b;border-radius:16px;padding:27px}
+h2{font-size:23px;margin:0 0 8px}
+.sub{color:#8997ad;font-size:13px;margin-bottom:25px}
+.tabs{display:flex;border-bottom:1px solid #344057;margin-bottom:23px}
+.tab{flex:1;padding:13px;background:none;border:0;color:#8997ad;font-size:15px;cursor:pointer}
+.tab.active{color:#f4b942;border-bottom:2px solid #f4b942}
+label{display:block;font-size:13px;margin:17px 0 8px;color:#c9d1df}
+input{width:100%;padding:15px;background:#0a1221;border:1px solid #344057;border-radius:9px;color:white;outline:none;font-size:14px}
+input:focus{border-color:#f4b942}
+.forgot{text-align:right;margin:13px 0;color:#f4b942;font-size:13px;cursor:pointer}
+.submit{width:100%;padding:15px;background:#f4b942;color:#111827;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:17px;cursor:pointer}
+.note{text-align:center;color:#8492a8;font-size:12px;margin-top:23px;line-height:1.7}
+.hidden{display:none}
+#message{font-size:13px;margin-top:15px;text-align:center;color:#f4b942}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">SBY EXCHANGE 💱</div>
-<div class="muted">Secure Digital Exchange</div>
-</header>
-
-<main>
-
-<!-- LOGIN AND SIGNUP -->
-
-<div id="auth" class="card">
-
-<h2 id="auth-title">Welcome to SBY</h2>
-<p class="muted" id="auth-sub">Sign in to your account</p>
-
+<div class="container">
+<div class="logo">
+<div class="logo-icon">SBY</div>
+<h1>SBY EXCHANGE</h1>
+<p>Trade smarter. Trade securely.</p>
+</div>
+<div class="card">
+<h2 id="heading">Welcome Back</h2>
+<p class="sub" id="subtitle">Sign in to your account</p>
 <div class="tabs">
-<button id="login-tab">LOGIN</button>
-<button id="signup-tab" class="secondary">SIGN UP</button>
+<button class="tab active" id="loginTab" onclick="showForm('login')">Login</button>
+<button class="tab" id="signupTab" onclick="showForm('signup')">Create Account</button>
 </div>
-
-<form id="auth-form">
-<input id="email" type="email" placeholder="Email address" required>
-<input id="password" type="password" placeholder="Password" minlength="6" required>
-<button class="primary" id="submit-btn" type="submit">LOGIN</button>
+<form id="authForm">
+<div id="nameField" class="hidden">
+<label>Full Name</label>
+<input id="name" type="text" placeholder="Your full name">
+</div>
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password" required>
+<div class="forgot" id="forgot" onclick="resetPassword()">Forgot password?</div>
+<button class="submit" id="submit" type="submit">Sign In</button>
 </form>
-
-<button id="google-btn" class="primary secondary">
-Continue with Google
-</button>
-
-<p id="forgot" class="muted" style="text-align:center;cursor:pointer">
-Forgot password?
-</p>
-
-<p id="message"></p>
-
+<div id="message"></div>
 </div>
-
-<!-- USER DASHBOARD -->
-
-<div id="dashboard">
-
-<div class="card">
-<h2>Welcome to SBY EXCHANGE</h2>
-<p class="muted" id="user-email"></p>
-<p class="green">Account successfully connected ✓</p>
-<button id="logout" class="secondary">LOG OUT</button>
+<p class="note">Protected account access<br>© 2026 SBY EXCHANGE. All rights reserved.</p>
 </div>
-
-<div class="card">
-<h2>My Accounts</h2>
-<div class="market">
-<span>Demo Account</span>
-<strong class="green">Available</strong>
-</div>
-<div class="market">
-<span>Live Account</span>
-<strong>Coming soon</strong>
-</div>
-<p class="muted">Live financial services require additional verification and secure infrastructure.</p>
-</div>
-
-<div class="card">
-<h2>Markets</h2>
-<div class="market"><span>BTC / USDT</span><strong>Market data pending</strong></div>
-<div class="market"><span>ETH / USDT</span><strong>Market data pending</strong></div>
-<div class="market"><span>BNB / USDT</span><strong>Market data pending</strong></div>
-<div class="market"><span>XAU / USD</span><strong>Market data pending</strong></div>
-</div>
-
-<div class="card section" id="trade">
-<h2>Trading</h2>
-<p class="muted">Demo trading interface preview.</p>
-<button onclick="demo('Long')">LONG</button>
-<button onclick="demo('Short')" class="secondary">SHORT</button>
-</div>
-
-<div class="card section" id="wallet">
-<h2>Wallet</h2>
-<button onclick="demo('Deposit')">DEPOSIT</button>
-<button onclick="demo('Withdraw')" class="secondary">WITHDRAW</button>
-<p class="muted">Wallet functions are not connected to real funds.</p>
-</div>
-
-<div class="card section" id="p2p">
-<h2>P2P Market</h2>
-<p class="muted">Peer-to-peer marketplace coming soon.</p>
-</div>
-
-<div class="card section" id="ai">
-<h2>AI SMC Agent ✦</h2>
-<p class="muted">Smart Money Concepts trading assistant coming soon.</p>
-</div>
-
-</div>
-</main>
-
-<nav>
-<button onclick="go('dashboard')">Home</button>
-<button onclick="go('trade')">Trade</button>
-<button onclick="go('wallet')">Wallet</button>
-<button onclick="go('p2p')">P2P</button>
-<button onclick="go('ai')">AI SMC</button>
-</nav>
-
-<script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-GoogleAuthProvider,
-signInWithRedirect,
-getRedirectResult,
-sendPasswordResetEmail,
-onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
-authDomain: "sby-exchange.firebaseapp.com",
-projectId: "sby-exchange",
-storageBucket: "sby-exchange.firebasestorage.app",
-messagingSenderId: "1091141496879",
-appId: "1:109114149687:web:643deeb6b56095cdf256da",
-measurementId: "G-MTBW8MEQH5"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-
-const el = id => document.getElementById(id);
-let mode = "login";
-
-function say(message){
-el("message").textContent = message;
+<script>
+let mode="login";
+function showForm(type){
+mode=type;
+document.getElementById("loginTab").classList.toggle("active",type==="login");
+document.getElementById("signupTab").classList.toggle("active",type==="signup");
+document.getElementById("heading").textContent=type==="login"?"Welcome Back":"Create Your Account";
+document.getElementById("subtitle").textContent=type==="login"?"Sign in to your account":"Join SBY EXCHANGE";
+document.getElementById("nameField").classList.toggle("hidden",type==="login");
+document.getElementById("forgot").classList.toggle("hidden",type!=="login");
+document.getElementById("submit").textContent=type==="login"?"Sign In":"Create Account";
+document.getElementById("message").textContent="";
 }
-
-function setMode(newMode){
-mode = newMode;
-
-el("auth-title").textContent =
-mode === "login" ? "Welcome to SBY" : "Create your SBY account";
-
-el("auth-sub").textContent =
-mode === "login" ? "Sign in to your account" : "Register with your email";
-
-el("submit-btn").textContent =
-mode === "login" ? "LOGIN" : "CREATE ACCOUNT";
-
-el("forgot").style.display =
-mode === "login" ? "block" : "none";
-
-el("login-tab").className =
-mode === "login" ? "" : "secondary";
-
-el("signup-tab").className =
-mode === "signup" ? "" : "secondary";
-
-say("");
-}
-
-el("login-tab").onclick = () => setMode("login");
-el("signup-tab").onclick = () => setMode("signup");
-
-el("auth-form").addEventListener("submit", async e => {
+document.getElementById("authForm").addEventListener("submit",function(e){
 e.preventDefault();
-
-const email = el("email").value.trim();
-const password = el("password").value;
-
-say("Please wait...");
-
-try {
-if(mode === "signup"){
-await createUserWithEmailAndPassword(auth,email,password);
-}else{
-await signInWithEmailAndPassword(auth,email,password);
-}
-say("Successful!");
-} catch(error){
-say(error.message);
-}
+document.getElementById("message").textContent="Authentication is not connected yet. Firebase setup is required.";
 });
-
-el("google-btn").onclick = async () => {
-try{
-await signInWithRedirect(auth,provider);
-}catch(error){
-say(error.message);
+function resetPassword(){
+document.getElementById("message").textContent="Connect Firebase Authentication to enable password reset.";
 }
-};
-
-getRedirectResult(auth).catch(error => say(error.message));
-
-el("forgot").onclick = async () => {
-const email = el("email").value.trim();
-
-if(!email){
-say("Enter your email address first.");
-return;
-}
-
-try{
-await sendPasswordResetEmail(auth,email);
-say("Password reset email sent.");
-}catch(error){
-say(error.message);
-}
-};
-
-el("logout").onclick = async () => {
-try{
-await signOut(auth);
-}catch(error){
-say(error.message);
-}
-};
-
-onAuthStateChanged(auth,user => {
-if(user){
-el("auth").style.display = "none";
-el("dashboard").style.display = "block";
-el("user-email").textContent = user.email || "Google user";
-}else{
-el("auth").style.display = "block";
-el("dashboard").style.display = "none";
-}
-});
-
-window.demo = function(action){
-alert(action + " is currently demo-only. No real transaction was made.");
-};
-
-window.go = function(id){
-if(id === "dashboard"){
-window.scrollTo({top:0,behavior:"smooth"});
-return;
-}
-const target = el(id);
-if(target){
-target.scrollIntoView({behavior:"smooth"});
-}else{
-alert("Please log in to access this section.");
-}
-};
-
-setMode("login");
-
-</script>
-</body>
-</html>
-ent and custody partnerships.</p></div><div class="feature"><div>⇧</div><b>Withdraw</b><p>Withdrawals are not available in this prototype.</p></div><div class="feature" id="p2p"><div>⇄</div><b>P2P marketplace</b><p>Listings and escrow are not connected.</p></div><div class="feature"><div>◈</div><b>On-chain assets</b><p>No blockchain deposit addresses are generated.</p></div></div></section>
-<section id="ai"><div class="sectionHead"><div><h2>AI SMC assistant</h2><p>Strategy tools preview, not an automated trading system.</p></div><span class="tag">COMING SOON</span></div>
-<div class="features"><div class="feature"><div>⌁</div><b>Market structure</b><p>BOS and CHoCH study tools.</p></div><div class="feature"><div>▤</div><b>Order blocks</b><p>Potential supply and demand zones.</p></div><div class="feature"><div>◫</div><b>Fair value gaps</b><p>FVG study and chart annotations.</p></div><div class="feature"><div>◎</div><b>Liquidity</b><p>Liquidity sweep and risk-planning tools.</p></div></div></section>
-<footer class="footer">© 2026 SBY EXCHANGE. All rights reserved.<br>Prototype only. Displayed prices are illustrative, not live quotes. Trading, deposits, withdrawals, custody and P2P are not enabled. Do not send funds to this website.</footer>
-</main>
-<nav class="mobile"><a href="#home"><span>⌂</span>Home</a><a href="#markets"><span>▥</span>Markets</a><a href="#trade"><span>↗</span>Trade</a><a href="#wallet"><span>▣</span>Wallet</a><a href="#ai"><span>✦</span>AI SMC</a></nav>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithRedirect,getRedirectResult,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-const firebaseConfig={
-apiKey:"AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
-authDomain:"sby-exchange.firebaseapp.com",
-projectId:"sby-exchange",
-storageBucket:"sby-exchange.firebasestorage.app",
-messagingSenderId:"1091141496879",
-appId:"1:109114149687:web:643deeb6b56095cdf256da",
-measurementId:"G-MTBW8MEQH5"
-};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider();
-const el=id=>document.getElementById(id);let mode="login";
-function say(t){el("message").textContent=t}
-function setMode(m){mode=m;el("login-tab").classList.toggle("active",m==="login");el("signup-tab").classList.toggle("active",m==="signup");el("auth-title").textContent=m==="login"?"Welcome to SBY":"Create your SBY account";el("auth-sub").textContent=m==="login"?"Sign in to your account":"Register with your email address";el("submit-btn").textContent=m==="login"?"LOGIN":"CREATE ACCOUNT";el("forgot").style.display=m==="login"?"block":"none";el("password").autocomplete=m==="login"?"current-password":"new-password";say("")}
-el("login-tab").onclick=()=>setMode("login");el("signup-tab").onclick=()=>setMode("signup");
-el("auth-form").addEventListener("submit",async e=>{e.preventDefault();const email=el("email").value.trim(),password=el("password").value;say("Please wait…");try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);say(mode==="signup"?"Account created.":"Login successful.");}catch(err){say(err.message)}});
-el("google-btn").onclick=async()=>{say("Opening Google sign-in…");try{await signInWithRedirect(auth,provider)}catch(err){say(err.message)}};
-getRedirectResult(auth).catch(err=>say(err.message));
-el("forgot").onclick=async e=>{e.preventDefault();const email=el("email").value.trim();if(!email){say("Enter your email above first.");return}try{await sendPasswordResetEmail(auth,email);say("Password reset email sent. Check your inbox.")}catch(err){say(err.message)}};
-el("logout").onclick=async()=>{try{await signOut(auth);say("Signed out.")}catch(err){say(err.message)}};
-onAuthStateChanged(auth,user=>{if(user){el("account-state").style.display="block";el("account-state").textContent="Signed in as "+(user.email||"Google user")+". Trading and wallet functions remain demo-only.";el("logout").style.display="block"}else{el("account-state").style.display="none";el("logout").style.display="none"}});
-document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>alert(b.dataset.demo+" selected. Demo preview only — no real order was placed."));
 </script>
 </body>
 </html>

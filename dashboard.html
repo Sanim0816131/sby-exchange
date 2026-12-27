@@ -3,183 +3,489 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>SBY EXCHANGE | Dashboard</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>SBY EXCHANGE</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{background:#111a2b;border-bottom:1px solid #293750;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.brand{font-size:19px;font-weight:bold;color:#f4b942;letter-spacing:1px}
-.avatar{background:#263650;padding:10px;border-radius:50%}
-main{max-width:1100px;margin:auto;padding:20px}
-.muted{color:#8997ad;font-size:13px}
-h2{font-size:24px;margin:12px 0}
-h3{font-size:17px;margin-top:0}
-.balance{background:linear-gradient(120deg,#193454,#111a2b);border:1px solid #34465e;border-radius:16px;padding:23px;margin:22px 0}
-.balance h1{font-size:34px;color:#f4b942;margin:13px 0}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
-.action{background:#17243a;border:1px solid #344057;border-radius:12px;text-align:center;padding:17px 4px;cursor:pointer;font-size:12px}
-.action span{display:block;font-size:23px;margin-bottom:9px}
-.section{background:#111a2b;border:1px solid #293750;border-radius:13px;padding:18px;margin:18px 0;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:300px;font-size:13px}
-td,th{padding:14px 7px;text-align:left;border-bottom:1px solid #293750}
-th{color:#8997ad}
-.green{color:#20c997}
-.red{color:#ff6b75}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#111a2b;border-top:1px solid #293750;display:flex;justify-content:space-around;padding:12px 2px;z-index:5}
-nav a{color:#aab5c8;text-decoration:none;font-size:11px;text-align:center}
-nav span{display:block;font-size:19px;margin-bottom:4px}
-.logout{border:1px solid #f4b942;color:#f4b942;background:transparent;border-radius:8px;padding:10px 13px;cursor:pointer}
-button{font-family:inherit}
-#loading{position:fixed;inset:0;background:#080d18;display:flex;align-items:center;justify-content:center;z-index:20}
-.notice{font-size:12px;color:#8997ad;line-height:1.7}
-@media(min-width:700px){main{padding:35px}.actions{gap:16px}}
+body{margin:0;background:#080e19;color:#edf2fa;font:14px Arial,sans-serif}
+header{height:58px;background:#101a2a;border-bottom:1px solid #26364d;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:5}
+.logo{font-size:19px;font-weight:bold;color:#f3bd4b}
+button,select,input{font:inherit}
+button{background:#1b2940;color:#fff;border:1px solid #34445e;border-radius:7px;padding:9px 11px;cursor:pointer}
+button.active,.gold{background:#f3bd4b;color:#111;border-color:#f3bd4b;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:14px 12px 90px}
+.page{display:none}.page.active{display:block}
+.panel{background:#111c2c;border:1px solid #26364d;border-radius:12px;padding:13px;margin-bottom:13px}
+h2{font-size:20px;margin:8px 0 15px}
+h3{font-size:15px;margin:5px 0 12px}
+.muted{color:#91a1b8}
+.green{color:#16c784}.red{color:#ea3943}
+.price{font-size:26px;font-weight:bold;margin:9px 0}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#0b1423;border:1px solid #26364d;padding:12px;border-radius:9px}
+.stat b{display:block;font-size:18px;margin-top:8px}
+.field{width:100%;padding:11px;background:#0b1423;color:white;border:1px solid #34445e;border-radius:8px}
+.toolbar{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.toolbar button{white-space:nowrap;font-size:12px}
+.chart{height:350px;width:100%;position:relative}
+.subchart{height:120px;width:100%;margin-top:8px}
+.listrow{padding:13px 0;border-bottom:1px solid #26364d;display:flex;justify-content:space-between;gap:8px}
+.note{background:#302713;color:#f5d58d;padding:10px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid #26364d;display:flex;justify-content:space-around;padding:7px 2px;z-index:8}
+.bottom button{border:0;background:none;color:#91a1b8;font-size:11px;padding:5px}
+.bottom button.active{color:#f3bd4b}
+.bottom span{display:block;font-size:19px;margin-bottom:3px}
+.action{width:100%;margin-top:8px}
+.tag{font-size:11px;background:#24344c;padding:5px 8px;border-radius:5px}
+.hidden{display:none!important}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.chart{height:480px}}
 </style>
 </head>
-
 <body>
 
-<div id="loading">Checking secure account...</div>
-
 <header>
-<div class="brand">◆ SBY EXCHANGE</div>
-<div class="avatar">👤</div>
+ <div class="logo">◆ SBY EXCHANGE</div>
+ <button onclick="go('profile')">Profile ☻</button>
 </header>
 
 <main>
 
-<h2>Dashboard</h2>
-<p class="muted">Welcome to your trading account.</p>
+<section id="home" class="page active">
+ <h2>Home Dashboard</h2>
+ <div class="panel">
+  <div class="muted">Estimated account balance · DEMO</div>
+  <div class="price">$10,000.00</div>
+  <span class="muted">Sample balance only — not real funds</span>
+  <div class="row" style="margin-top:15px">
+   <button onclick="go('wallet')">Deposit</button>
+   <button onclick="go('wallet')">Withdraw</button>
+   <button class="gold" onclick="go('trade')">Trade</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="stat">Spot account<b>Demo</b></div>
+  <div class="stat">Futures account<b>Demo</b></div>
+  <div class="stat">Markets<b>Sample data</b></div>
+  <div class="stat">Security<b>Firebase</b></div>
+ </div>
+ <div class="panel" style="margin-top:13px">
+  <h3>Popular markets</h3>
+  <div class="listrow">BTC/USDT <b>67,420.50 <span class="green">+1.8%</span></b></div>
+  <div class="listrow">ETH/USDT <b>3,520.20 <span class="green">+0.9%</span></b></div>
+  <div class="listrow">BNB/USDT <b>602.40 <span class="red">-0.3%</span></b></div>
+  <button class="action" onclick="go('markets')">Explore markets</button>
+ </div>
+ <div class="panel">
+  <h3>Trading services</h3>
+  <div class="grid">
+   <button onclick="go('trade')">Spot Trading</button>
+   <button onclick="go('futures')">Futures</button>
+   <button onclick="go('ai')">AI SMC</button>
+   <button onclick="go('p2p')">P2P Market</button>
+  </div>
+ </div>
+</section>
 
-<div class="balance">
-<p class="muted">Estimated Account Balance</p>
-<h1>$0.00</h1>
-<p class="muted">Display balance only — wallet not connected.</p>
-</div>
+<section id="markets" class="page">
+ <h2>Markets</h2>
+ <div class="panel">
+  <input id="search" class="field" placeholder="Search coin or trading pair" oninput="filterMarkets()">
+  <div id="marketList"></div>
+ </div>
+</section>
 
-<div class="actions">
-<div class="action" onclick="showFeature('Deposit')"><span>↓</span>Deposit</div>
-<div class="action" onclick="showFeature('Withdraw')"><span>↑</span>Withdraw</div>
-<div class="action" onclick="showFeature('Trade')"><span>↗</span>Trade</div>
-<div class="action" onclick="showFeature('P2P')"><span>⇄</span>P2P</div>
-</div>
+<section id="trade" class="page">
+ <h2>Spot Trading</h2>
+ <div class="panel">
+  <div class="row between">
+   <div>
+    <b id="pairName">BTC/USDT</b>
+    <div class="price" id="lastPrice">67,420.50</div>
+    <span class="tag">DEMO MARKET DATA</span>
+   </div>
+   <select id="pair" class="field" style="width:auto" onchange="newPair()">
+    <option>BTC/USDT</option>
+    <option>ETH/USDT</option>
+    <option>BNB/USDT</option>
+    <option>SOL/USDT</option>
+    <option>XRP/USDT</option>
+   </select>
+  </div>
 
-<div class="section">
-<h3>Account Information</h3>
-<p class="muted">Logged in as:</p>
-<p id="userEmail">Loading account...</p>
-<p id="userName" class="muted"></p>
-<p class="notice">Your account is authenticated with Firebase.</p>
-</div>
+  <h3 style="margin-top:18px">Candlestick Chart</h3>
+  <div class="toolbar" id="timeframes">
+   <button data-t="1m">1m</button>
+   <button data-t="5m">5m</button>
+   <button data-t="15m" class="active">15m</button>
+   <button data-t="1h">1H</button>
+   <button data-t="4h">4H</button>
+   <button data-t="1d">1D</button>
+   <button data-t="1w">1W</button>
+  </div>
 
-<div class="section" id="markets">
-<h3>Market Overview</h3>
-<p class="notice">Sample prices only. Live exchange market data is not connected.</p>
-<table>
-<tr><th>Asset</th><th>Price</th><th>24h Change</th></tr>
-<tr><td>BTC/USDT</td><td>Sample</td><td class="green">+2.4%</td></tr>
-<tr><td>ETH/USDT</td><td>Sample</td><td class="green">+1.8%</td></tr>
-<tr><td>BNB/USDT</td><td>Sample</td><td class="red">-0.5%</td></tr>
-<tr><td>SOL/USDT</td><td>Sample</td><td class="green">+3.1%</td></tr>
-</table>
-</div>
+  <div class="muted">INDICATORS</div>
+  <div class="toolbar">
+   <button id="emaBtn" onclick="toggleIndicator('ema')">EMA</button>
+   <button id="smaBtn" onclick="toggleIndicator('sma')">SMA</button>
+   <button id="bbBtn" onclick="toggleIndicator('bb')">Bollinger</button>
+   <button id="rsiBtn" onclick="toggleIndicator('rsi')">RSI</button>
+   <button id="macdBtn" onclick="toggleIndicator('macd')">MACD</button>
+   <button id="volBtn" class="active" onclick="toggleIndicator('vol')">Volume</button>
+  </div>
 
-<div class="section" id="trade">
-<h3>Trading</h3>
-<p class="muted">Spot and Futures trading interface.</p>
-<p class="notice">Trading is not active yet. Secure matching and execution infrastructure must be connected before real trading.</p>
-</div>
+  <div class="muted">DRAWING TOOLS</div>
+  <div class="toolbar">
+   <button onclick="drawTool('Horizontal level')">Horizontal line</button>
+   <button onclick="drawTool('Trendline')">Trendline</button>
+   <button onclick="drawTool('Fibonacci retracement')">Fibonacci</button>
+   <button onclick="drawTool('Text annotation')">Text</button>
+   <button onclick="drawTool('SMC zones')">SMC zones</button>
+   <button onclick="clearDrawings()">Clear</button>
+  </div>
 
-<div class="section" id="wallet">
-<h3>My Wallet</h3>
-<p class="muted">Your wallet assets will appear here.</p>
-<p class="notice">Deposits and withdrawals are disabled until secure wallet and payment infrastructure is implemented.</p>
-</div>
+  <div id="chart" class="chart"></div>
+  <div id="volumeChart" class="subchart"></div>
+  <div id="rsiChart" class="subchart hidden"></div>
+  <div id="macdChart" class="subchart hidden"></div>
+  <div id="chartMessage" class="muted"></div>
+  <div class="note">Demo candles are generated sample data, not live exchange prices. Drawing controls are demonstration tools; full interactive drawing and indicator calculations are not yet connected.</div>
+ </div>
 
-<div class="section">
-<h3>Account Security</h3>
-<p>🔐 Firebase Authentication: Connected</p>
-<p>🛡️ Two-factor authentication: Not configured</p>
-</div>
+ <div class="panel">
+  <h3>Spot Order Panel · Demo</h3>
+  <div class="row">
+   <button class="active" onclick="orderSide('Buy',this)">Buy</button>
+   <button onclick="orderSide('Sell',this)">Sell</button>
+  </div>
+  <p class="muted" id="orderSide">Buy BTC</p>
+  <label class="muted">Order type</label>
+  <select class="field"><option>Market</option><option>Limit</option><option>Stop Limit</option></select>
+  <p class="muted">Amount (USDT)</p>
+  <input class="field" type="number" placeholder="Enter demo amount">
+  <button class="gold action" onclick="demoOrder()">Preview demo order</button>
+  <p class="muted">No real orders can be placed.</p>
+ </div>
+</section>
 
-<div class="section">
-<h3>Account</h3>
-<button class="logout" onclick="logout()">Sign Out</button>
-</div>
+<section id="futures" class="page">
+ <h2>Futures Trading</h2>
+ <div class="panel">
+  <span class="tag">DEMO ONLY</span>
+  <h3 style="margin-top:15px">USDT Perpetual</h3>
+  <p class="muted">Practice long and short trading interface.</p>
+  <select class="field"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option></select>
+  <p class="muted">Leverage</p>
+  <select class="field"><option>1x</option><option>2x</option><option>5x</option><option>10x</option></select>
+  <p class="muted">Order amount</p>
+  <input class="field" type="number" placeholder="Enter demo amount">
+  <div class="grid" style="margin-top:12px">
+   <button onclick="demoFeature('Demo Long')">Long</button>
+   <button onclick="demoFeature('Demo Short')">Short</button>
+  </div>
+  <div class="note">Futures trading is not connected to a matching engine. These buttons do not open positions.</div>
+ </div>
+</section>
+
+<section id="ai" class="page">
+ <h2>AI SMC Trading</h2>
+ <div class="panel">
+  <span class="tag">EDUCATIONAL DEMO</span>
+  <h3 style="margin-top:15px">Smart Money Concepts</h3>
+  <div class="listrow">Market Structure <b>Not connected</b></div>
+  <div class="listrow">Break of Structure (BOS) <b>Not connected</b></div>
+  <div class="listrow">Change of Character (CHoCH) <b>Not connected</b></div>
+  <div class="listrow">Order Blocks <b>Not connected</b></div>
+  <div class="listrow">Fair Value Gaps (FVG) <b>Not connected</b></div>
+  <div class="listrow">Liquidity Zones <b>Not connected</b></div>
+  <div class="listrow">Trend Analysis <b>Not connected</b></div>
+  <div class="listrow">Volume Analysis <b>Not connected</b></div>
+  <button class="action gold" onclick="demoFeature('AI SMC analysis')">Run demo analysis</button>
+  <div class="note">AI signals are not generated yet. Connect a verified market-data feed and analysis engine before using signals for trading decisions.</div>
+ </div>
+</section>
+
+<section id="p2p" class="page">
+ <h2>P2P Marketplace</h2>
+ <div class="panel">
+  <span class="tag">COMING SOON</span>
+  <h3 style="margin-top:15px">Buy and Sell Crypto</h3>
+  <p class="muted">Payment provider, escrow and identity verification are not connected.</p>
+  <button class="action" onclick="demoFeature('P2P marketplace')">P2P service status</button>
+ </div>
+</section>
+
+<section id="wallet" class="page">
+ <h2>Wallet & Assets</h2>
+ <div class="panel">
+  <div class="muted">Total estimated assets · DEMO</div>
+  <div class="price">$10,000.00</div>
+  <div class="grid">
+   <button onclick="demoFeature('Deposit')">Deposit</button>
+   <button onclick="demoFeature('Withdraw')">Withdraw</button>
+   <button onclick="demoFeature('Transfer')">Transfer</button>
+   <button onclick="demoFeature('Transaction history')">History</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>My assets · Sample</h3>
+  <div class="listrow">USDT <b>5,000.00</b></div>
+  <div class="listrow">BTC <b>0.05</b></div>
+  <div class="listrow">ETH <b>0.50</b></div>
+  <div class="note">These are example balances only. No real deposits, withdrawals or blockchain transactions are connected.</div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Account & Security</h2>
+ <div class="panel">
+  <h3>My account</h3>
+  <div class="listrow">Account name <b id="accountName">Loading...</b></div>
+  <div class="listrow">Email <b id="accountEmail">Loading...</b></div>
+  <div class="listrow">Login system <b>Firebase</b></div>
+  <div class="listrow">Two-factor authentication <b>Not configured</b></div>
+  <button class="action" onclick="demoFeature('Security settings')">Security settings</button>
+  <button class="action" onclick="logout()">Log out</button>
+ </div>
+</section>
 
 </main>
 
-<nav>
-<a href="dashboard.html"><span>⌂</span>Home</a>
-<a href="#markets"><span>▥</span>Markets</a>
-<a href="#trade"><span>↗</span>Trade</a>
-<a href="#wallet"><span>▣</span>Wallet</a>
-<a href="#" onclick="logout()"><span>⇥</span>Logout</a>
+<nav class="bottom">
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button data-page="markets" onclick="go('markets')"><span>▥</span>Markets</button>
+ <button data-page="trade" onclick="go('trade')"><span>↗</span>Trade</button>
+ <button data-page="wallet" onclick="go('wallet')"><span>▣</span>Assets</button>
+ <button data-page="profile" onclick="go('profile')"><span>☻</span>Profile</button>
 </nav>
 
-<script type="module">
+<script>
+let activeSide="Buy";
+let chart=null,candleSeries=null,volumeSeries=null,indicatorSeries={};
+let currentPair="BTC/USDT";
+let currentTimeframe="15m";
+let indicators={vol:true,ema:false,sma:false,bb:false,rsi:false,macd:false};
+let candleData=[];
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-getAuth,
-onAuthStateChanged,
-signOut
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey:"AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
-authDomain:"sby-exchange.firebaseapp.com",
-projectId:"sby-exchange",
-storageBucket:"sby-exchange.firebasestorage.app",
-messagingSenderId:"1091141496879",
-appId:"1:1091141496879:web:643deeb6b56095cdf256da",
-measurementId:"G-MTBW8MEQH5"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-const loading = document.getElementById("loading");
-
-onAuthStateChanged(auth,(user)=>{
-
-if(!user){
-window.location.replace("index.html");
-return;
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page)page.classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='trade')setTimeout(initChart,100);
+ window.scrollTo(0,0);
 }
 
-document.getElementById("userEmail").textContent =
-user.email || "Email unavailable";
-
-document.getElementById("userName").textContent =
-user.displayName ? "Name: "+user.displayName : "";
-
-loading.style.display="none";
-
+function demoFeature(name){
+ alert(name+" is not connected yet. This is a demonstration interface.");
+}
+function demoOrder(){
+ alert("Demo only: no real order has been submitted.");
+}
+function orderSide(side,button){
+ activeSide=side;
+ document.getElementById('orderSide').textContent=side+" "+currentPair.split('/')[0];
+ button.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function drawTool(name){
+ document.getElementById('chartMessage').textContent=name+" selected. Full drawing interaction will be added in a later version.";
+}
+function clearDrawings(){
+ document.getElementById('chartMessage').textContent="Demo drawing selections cleared.";
+}
+function newPair(){
+ currentPair=document.getElementById('pair').value;
+ document.getElementById('pairName').textContent=currentPair;
+ document.getElementById('orderSide').textContent=activeSide+" "+currentPair.split('/')[0];
+ const prices={"BTC/USDT":67420.50,"ETH/USDT":3520.20,"BNB/USDT":602.40,"SOL/USDT":145.60,"XRP/USDT":0.62};
+ document.getElementById('lastPrice').textContent=prices[currentPair].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ buildDemoData();
+ if(chart)renderChart();
+}
+function filterMarkets(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#marketList .listrow').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'flex':'none');
+}
+const markets=[
+ ["BTC/USDT","67,420.50","+1.80%"],
+ ["ETH/USDT","3,520.20","+0.90%"],
+ ["BNB/USDT","602.40","-0.30%"],
+ ["SOL/USDT","145.60","+2.10%"],
+ ["XRP/USDT","0.62","+0.40%"]
+];
+function makeMarkets(){
+ document.getElementById('marketList').innerHTML=markets.map(m=>
+ `<div class="listrow"><b>${m[0]}</b><span>${m[1]} <b class="${m[2][0]==='+'?'green':'red'}">${m[2]}</b></span><button onclick="choosePair('${m[0]}')">Trade</button></div>`
+ ).join('');
+}
+function choosePair(pair){
+ go('trade');
+ document.getElementById('pair').value=pair;
+ newPair();
+}
+function buildDemoData(){
+ const base={"BTC/USDT":67420,"ETH/USDT":3520,"BNB/USDT":602,"SOL/USDT":145,"XRP/USDT":0.62}[currentPair]||100;
+ let previous=base*0.985;
+ const now=Math.floor(Date.now()/1000/900)*900;
+ candleData=[];
+ for(let i=0;i<100;i++){
+  const open=previous;
+  const change=(Math.sin(i*2.1)+Math.cos(i*.73))*.0025*base;
+  const close=open+change;
+  const high=Math.max(open,close)+Math.abs(Math.sin(i*1.7))*.0018*base;
+  const low=Math.min(open,close)-Math.abs(Math.cos(i*1.3))*.0018*base;
+  candleData.push({time:now-(99-i)*900,open,high,low,close});
+  previous=close;
+ }
+}
+function makeChart(container,height){
+ return LightweightCharts.createChart(container,{
+  width:container.clientWidth,
+  height:height,
+  layout:{background:{color:'#111c2c'},textColor:'#a9b7ca'},
+  grid:{vertLines:{color:'#1d2a3e'},horzLines:{color:'#1d2a3e'}},
+  rightPriceScale:{borderColor:'#34445e'},
+  timeScale:{borderColor:'#34445e',timeVisible:true,secondsVisible:false},
+  crosshair:{mode:1}
+ });
+}
+function initChart(){
+ if(!window.LightweightCharts){
+  document.getElementById('chart').textContent='Chart library could not load. Check your internet connection.';
+  return;
+ }
+ if(chart)return;
+ chart=makeChart(document.getElementById('chart'),350);
+ candleSeries=chart.addCandlestickSeries({
+  upColor:'#16c784',downColor:'#ea3943',
+  borderUpColor:'#16c784',borderDownColor:'#ea3943',
+  wickUpColor:'#16c784',wickDownColor:'#ea3943'
+ });
+ volumeSeries=chart.addHistogramSeries({
+  priceFormat:{type:'volume'},
+  priceScaleId:'volume',
+  lastValueVisible:false,
+  priceLineVisible:false
+ });
+ chart.priceScale('volume').applyOptions({
+  scaleMargins:{top:0.8,bottom:0}
+ });
+ buildDemoData();
+ renderChart();
+ new ResizeObserver(()=>{
+  if(chart)chart.applyOptions({width:document.getElementById('chart').clientWidth});
+ }).observe(document.getElementById('chart'));
+}
+function average(values,period){
+ return values.map((v,i)=>{
+  if(i<period-1)return null;
+  let sum=0;
+  for(let j=i-period+1;j<=i;j++)sum+=v[j];
+  return sum/period;
+ }).filter(v=>v!==null);
+}
+function renderChart(){
+ if(!candleSeries)return;
+ candleSeries.setData(candleData);
+ volumeSeries.setData(candleData.map((c,i)=>({
+  time:c.time,
+  value:Math.round(100+Math.abs(c.close-c.open)*10000),
+  color:c.close>=c.open?'rgba(22,199,132,.55)':'rgba(234,57,67,.55)'
+ })));
+ Object.values(indicatorSeries).forEach(s=>{try{chart.removeSeries(s)}catch(e){}});
+ indicatorSeries={};
+ const closes=candleData.map(c=>c.close);
+ const addLine=(name,values,color)=>{
+  const s=chart.addLineSeries({color,lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+  s.setData(candleData.map((c,i)=>({time:c.time,value:values[i]})).filter(x=>Number.isFinite(x.value)));
+  indicatorSeries[name]=s;
+ };
+ if(indicators.ema){
+  let prev=closes[0],k=2/11;
+  const values=closes.map((v,i)=>{prev=i===0?v:v*k+prev*(1-k);return prev});
+  addLine('ema',values,'#f3bd4b');
+ }
+ if(indicators.sma){
+  addLine('sma',closes.map((v,i)=>i<9?null:closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10),'#45a6ff');
+ }
+ if(indicators.bb){
+  const mid=closes.map((v,i)=>i<19?null:closes.slice(i-19,i+1).reduce((a,b)=>a+b,0)/20);
+  const upper=mid.map((v,i)=>v===null?null:v+2*Math.sqrt(closes.slice(i,i+20).reduce((a,b)=>a+(b-v)*(b-v),0)/20));
+  const lower=mid.map((v,i)=>v===null?null:v-2*Math.sqrt(closes.slice(i,i+20).reduce((a,b)=>a+(b-v)*(b-v),0)/20));
+  addLine('bbmid',mid,'#a78bfa');addLine('bbup',upper,'#a78bfa');addLine('bblow',lower,'#a78bfa');
+ }
+ chart.timeScale().fitContent();
+ document.getElementById('volumeChart').classList.toggle('hidden',!indicators.vol);
+ drawSubChart('rsiChart',indicators.rsi,'RSI');
+ drawSubChart('macdChart',indicators.macd,'MACD');
+}
+function drawSubChart(id,enabled,label){
+ const el=document.getElementById(id);
+ el.classList.toggle('hidden',!enabled);
+ if(!enabled)return;
+ el.innerHTML='<div style="padding:10px;color:#91a1b8">'+label+' indicator preview — demo display</div>';
+}
+function toggleIndicator(name){
+ indicators[name]=!indicators[name];
+ document.getElementById(name+'Btn').classList.toggle('active',indicators[name]);
+ if(name==='vol'){
+  document.getElementById('volumeChart').classList.toggle('hidden',!indicators.vol);
+  return;
+ }
+ if(chart)renderChart();
+}
+document.querySelectorAll('#timeframes button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('#timeframes button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  currentTimeframe=b.dataset.t;
+  document.getElementById('chartMessage').textContent='Selected timeframe: '+currentTimeframe;
+ });
 });
-
-window.logout = async function(){
-
-try{
-await signOut(auth);
-window.location.replace("index.html");
-}catch(error){
-alert("Logout error: "+error.message);
+function fib(){drawTool('Fibonacci retracement: demo selection');}
+function smc(){drawTool('SMC zones: Order Block, FVG, BOS and liquidity are not calculated yet.');}
+function logout(){
+ if(window.sbySignOut)window.sbySignOut();
+ else alert('Sign out is not ready. Please reload the page.');
 }
-
-};
-
-window.showFeature = function(name){
-alert(name+" service is not connected yet.");
-};
-
+makeMarkets();
+buildDemoData();
 </script>
 
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
+ authDomain:"sby-exchange.firebaseapp.com",
+ projectId:"sby-exchange",
+ storageBucket:"sby-exchange.firebasestorage.app",
+ messagingSenderId:"1091141496879",
+ appId:"1:1091141496879:web:643deeb6b56095cdf256da",
+ measurementId:"G-MTBW8MEQH5"
+};
+
+try{
+ const app=initializeApp(firebaseConfig);
+ const auth=getAuth(app);
+ window.sbySignOut=()=>signOut(auth).then(()=>location.href="index.html");
+ onAuthStateChanged(auth,user=>{
+  if(!user){
+   location.replace("index.html");
+   return;
+  }
+  document.getElementById('accountEmail').textContent=user.email||"Email unavailable";
+  document.getElementById('accountName').textContent=user.displayName||"SBY Member";
+ });
+}catch(error){
+ document.getElementById('accountEmail').textContent="Authentication error";
+ console.error(error);
+}
+</script>
 </body>
 </html>
-

@@ -4,81 +4,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SBY EXCHANGE | Login</title>
+<meta name="theme-color" content="#080d18">
+<title>SBY EXCHANGE - Secure Login</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.container{width:100%;max-width:410px}
-.logo{text-align:center;margin-bottom:30px}
-.logo-icon{width:65px;height:65px;border-radius:18px;background:linear-gradient(135deg,#f5b942,#e98b19);color:#101827;display:inline-flex;align-items:center;justify-content:center;font-size:27px;font-weight:900}
-.logo h1{font-size:25px;margin:12px 0 5px;letter-spacing:2px}
-.logo p{color:#8b98ad;font-size:13px}
-.card{background:#111a2b;border:1px solid #26334b;border-radius:16px;padding:27px}
-h2{font-size:23px;margin:0 0 8px}
-.sub{color:#8997ad;font-size:13px;margin-bottom:25px}
-.tabs{display:flex;border-bottom:1px solid #344057;margin-bottom:23px}
-.tab{flex:1;padding:13px;background:none;border:0;color:#8997ad;font-size:15px;cursor:pointer}
-.tab.active{color:#f4b942;border-bottom:2px solid #f4b942}
-label{display:block;font-size:13px;margin:17px 0 8px;color:#c9d1df}
-input{width:100%;padding:15px;background:#0a1221;border:1px solid #344057;border-radius:9px;color:white;outline:none;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#080d18;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{width:100%;max-width:430px}
+
+.logo{text-align:center;margin-bottom:28px}
+
+.logo-icon{
+  width:72px;height:72px;
+  display:flex;align-items:center;justify-content:center;
+  margin:auto;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ffd36a,#e99a20);
+  color:#101827;
+  font-size:25px;font-weight:900;
+  box-shadow:0 8px 30px #e9a32b30;
+}
+
+.logo h1{
+  margin-top:14px;
+  font-size:27px;
+  letter-spacing:2px;
+}
+
+.logo p{color:#8795aa;font-size:13px;margin-top:8px}
+
+.card{
+  background:#111a2b;
+  border:1px solid #283750;
+  border-radius:17px;
+  padding:26px;
+}
+
+h2{font-size:24px;margin-bottom:8px}
+.subtitle{font-size:13px;color:#8b99ae;margin-bottom:23px}
+
+.tabs{
+  display:flex;
+  border-bottom:1px solid #344057;
+  margin-bottom:22px;
+}
+
+.tab{
+  flex:1;padding:13px 5px;
+  border:0;background:none;
+  color:#8997ad;font-size:14px;
+  cursor:pointer;
+}
+
+.tab.active{
+  color:#f4b942;
+  border-bottom:2px solid #f4b942;
+}
+
+label{
+  display:block;
+  color:#cbd3e1;
+  font-size:13px;
+  margin:16px 0 8px;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #344057;
+  background:#0a1221;
+  color:white;
+  border-radius:9px;
+  outline:none;
+  font-size:14px;
+}
+
 input:focus{border-color:#f4b942}
-.forgot{text-align:right;margin:13px 0;color:#f4b942;font-size:13px;cursor:pointer}
-.submit{width:100%;padding:15px;background:#f4b942;color:#111827;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:17px;cursor:pointer}
-.note{text-align:center;color:#8492a8;font-size:12px;margin-top:23px;line-height:1.7}
-.hidden{display:none}
-#message{font-size:13px;margin-top:15px;text-align:center;color:#f4b942}
+
+.forgot{
+  text-align:right;
+  margin-top:13px;
+  color:#f4b942;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.primary{
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  border:0;
+  border-radius:9px;
+  background:#f4b942;
+  color:#101827;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.primary:disabled{opacity:.6}
+
+.divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#8795aa;
+  font-size:12px;
+  margin:22px 0;
+}
+
+.divider:before,.divider:after{
+  content:"";height:1px;
+  background:#344057;flex:1;
+}
+
+.google{
+  width:100%;padding:13px;
+  border:1px solid #344057;
+  background:#18243a;
+  border-radius:9px;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.message{
+  font-size:13px;
+  margin-top:16px;
+  text-align:center;
+  line-height:1.6;
+  color:#f4b942;
+}
+
+.hidden{display:none!important}
+
+.footer{
+  color:#8492a8;
+  text-align:center;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:22px;
+}
+
+@media(max-width:380px){
+  .card{padding:20px}
+  .logo h1{font-size:23px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<div class="logo">
-<div class="logo-icon">SBY</div>
-<h1>SBY EXCHANGE</h1>
-<p>Trade smarter. Trade securely.</p>
+
+  <div class="logo">
+    <div class="logo-icon">SBY</div>
+    <h1>SBY EXCHANGE</h1>
+    <p>Trade smarter. Trade securely.</p>
+  </div>
+
+  <div class="card">
+
+    <h2 id="heading">Welcome Back</h2>
+    <p class="subtitle" id="subtitle">
+      Sign in to your SBY EXCHANGE account.
+    </p>
+
+    <div class="tabs">
+      <button class="tab active" id="loginTab"
+      type="button" onclick="showForm('login')">
+        Login
+      </button>
+
+      <button class="tab" id="signupTab"
+      type="button" onclick="showForm('signup')">
+        Create Account
+      </button>
+    </div>
+
+    <form id="authForm">
+
+      <div id="nameField" class="hidden">
+        <label>Full Name</label>
+        <input id="name" type="text"
+        placeholder="Enter your full name">
+      </div>
+
+      <label>Email Address</label>
+      <input id="email" type="email"
+      placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input id="password" type="password"
+      placeholder="Enter password (minimum 6 characters)"
+      minlength="6" required>
+
+      <div class="forgot" id="forgot"
+      onclick="resetPassword()">
+        Forgot password?
+      </div>
+
+      <button class="primary" id="submit"
+      type="submit">
+        Sign In
+      </button>
+
+    </form>
+
+    <div class="divider">OR</div>
+
+    <button class="google" type="button"
+    id="googleButton">
+      Continue with Google
+    </button>
+
+    <div id="message" class="message"></div>
+
+  </div>
+
+  <div class="footer">
+    Secure account access<br>
+    SBY EXCHANGE © 2026<br>
+    Please protect your account credentials.
+  </div>
+
 </div>
-<div class="card">
-<h2 id="heading">Welcome Back</h2>
-<p class="sub" id="subtitle">Sign in to your account</p>
-<div class="tabs">
-<button class="tab active" id="loginTab" onclick="showForm('login')">Login</button>
-<button class="tab" id="signupTab" onclick="showForm('signup')">Create Account</button>
-</div>
-<form id="authForm">
-<div id="nameField" class="hidden">
-<label>Full Name</label>
-<input id="name" type="text" placeholder="Your full name">
-</div>
-<label>Email Address</label>
-<input id="email" type="email" placeholder="Enter your email" required>
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password" required>
-<div class="forgot" id="forgot" onclick="resetPassword()">Forgot password?</div>
-<button class="submit" id="submit" type="submit">Sign In</button>
-</form>
-<div id="message"></div>
-</div>
-<p class="note">Protected account access<br>© 2026 SBY EXCHANGE. All rights reserved.</p>
-</div>
-<script>
-let mode="login";
-function showForm(type){
-mode=type;
-document.getElementById("loginTab").classList.toggle("active",type==="login");
-document.getElementById("signupTab").classList.toggle("active",type==="signup");
-document.getElementById("heading").textContent=type==="login"?"Welcome Back":"Create Your Account";
-document.getElementById("subtitle").textContent=type==="login"?"Sign in to your account":"Join SBY EXCHANGE";
-document.getElementById("nameField").classList.toggle("hidden",type==="login");
-document.getElementById("forgot").classList.toggle("hidden",type!=="login");
-document.getElementById("submit").textContent=type==="login"?"Sign In":"Create Account";
-document.getElementById("message").textContent="";
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  onAuthStateChanged
 }
-document.getElementById("authForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent="Authentication is not connected yet. Firebase setup is required.";
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
+  authDomain: "sby-exchange.firebaseapp.com",
+  projectId: "sby-exchange",
+  storageBucket: "sby-exchange.firebasestorage.app",
+  messagingSenderId: "1091141496879",
+  appId: "1:1091141496879:web:643deeb6b56095cdf256da",
+  measurementId: "G-MTBW8MEQH5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+let mode = "login";
+
+const message = document.getElementById("message");
+const submit = document.getElementById("submit");
+
+function showMessage(text){
+  message.textContent = text;
+}
+
+window.showForm = function(type){
+
+  mode = type;
+
+  document.getElementById("loginTab")
+  .classList.toggle("active",type==="login");
+
+  document.getElementById("signupTab")
+  .classList.toggle("active",type==="signup");
+
+  document.getElementById("heading").textContent =
+  type==="login" ? "Welcome Back" : "Create Your Account";
+
+  document.getElementById("subtitle").textContent =
+  type==="login" ?
+  "Sign in to your SBY EXCHANGE account." :
+  "Create your secure exchange account.";
+
+  document.getElementById("nameField")
+  .classList.toggle("hidden",type==="login");
+
+  document.getElementById("forgot")
+  .classList.toggle("hidden",type!=="login");
+
+  document.getElementById("submit").textContent =
+  type==="login" ? "Sign In" : "Create Account";
+
+  document.getElementById("name").required =
+  type==="signup";
+
+  showMessage("");
+};
+
+// FRIENDLY FIREBASE ERRORS
+
+function readableError(error){
+
+  const errors = {
+    "auth/email-already-in-use":
+    "This email already has an account. Please log in.",
+
+    "auth/invalid-email":
+    "Please enter a valid email address.",
+
+    "auth/weak-password":
+    "Password must contain at least 6 characters.",
+
+    "auth/invalid-credential":
+    "Incorrect email or password.",
+
+    "auth/user-not-found":
+    "Account not found. Please create an account.",
+
+    "auth/wrong-password":
+    "Incorrect password.",
+
+    "auth/popup-closed-by-user":
+    "Google sign-in was cancelled.",
+
+    "auth/popup-blocked":
+    "Popup blocked. Please allow popups and try again.",
+
+    "auth/unauthorized-domain":
+    "This website domain is not authorized in Firebase.",
+
+    "auth/operation-not-allowed":
+    "This login method is not enabled in Firebase."
+  };
+
+  return errors[error.code] ||
+  "Something went wrong: " + error.message;
+}
+
+// LOGIN AND REGISTRATION
+
+document.getElementById("authForm")
+.addEventListener("submit",async function(e){
+
+  e.preventDefault();
+
+  const email =
+  document.getElementById("email").value.trim();
+
+  const password =
+  document.getElementById("password").value;
+
+  const name =
+  document.getElementById("name").value.trim();
+
+  if(mode==="signup" && !name){
+    showMessage("Please enter your full name.");
+    return;
+  }
+
+  submit.disabled = true;
+  showMessage("Connecting securely...");
+
+  try{
+
+    if(mode==="signup"){
+
+      const result =
+      await createUserWithEmailAndPassword(
+        auth,email,password
+      );
+
+      await updateProfile(result.user,{
+        displayName:name
+      });
+
+    }else{
+
+      await signInWithEmailAndPassword(
+        auth,email,password
+      );
+
+    }
+
+    showMessage("Login successful. Opening dashboard...");
+
+    window.location.replace("dashboard.html");
+
+  }catch(error){
+
+    showMessage(readableError(error));
+
+  }finally{
+
+    submit.disabled = false;
+
+  }
+
 });
-function resetPassword(){
-document.getElementById("message").textContent="Connect Firebase Authentication to enable password reset.";
-}
+
+// GOOGLE SIGN IN
+
+document.getElementById("googleButton")
+.addEventListener("click",async function(){
+
+  showMessage("Connecting to Google...");
+
+  try{
+
+    await signInWithPopup(auth,googleProvider);
+
+    window.location.replace("dashboard.html");
+
+  }catch(error){
+
+    showMessage(readableError(error));
+
+  }
+
+});
+
+// FORGOT PASSWORD
+
+window.resetPassword = async function(){
+
+  const email =
+  document.getElementById("email").value.trim();
+
+  if(!email){
+    showMessage("Enter your email address first.");
+    return;
+  }
+
+  try{
+
+    await sendPasswordResetEmail(auth,email);
+
+    showMessage(
+      "Password reset email sent. Check your inbox."
+    );
+
+  }catch(error){
+
+    showMessage(readableError(error));
+
+  }
+
+};
+
+// CHECK EXISTING LOGIN
+
+onAuthStateChanged(auth,(user)=>{
+
+  if(user){
+    window.location.replace("dashboard.html");
+  }
+
+});
+
 </script>
+
 </body>
 </html>

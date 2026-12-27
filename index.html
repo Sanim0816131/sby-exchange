@@ -54,5 +54,28 @@ p { color: #c5cede; line-height: 1.6; }
     <p>Coming soon: Live market data</p>
   </div>
 </main>
+ <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCmLAZD_eUG9EgNAYk78-p8pDVYB0KwYx4",
+    authDomain: "sby-exchange.firebaseapp.com",
+    projectId: "sby-exchange",
+    storageBucket: "sby-exchange.firebasestorage.app",
+    messagingSenderId: "1091141496879",
+    appId: "1:1091141496879:web:643deeb6b56095cdf256da",
+    measurementId: "G-MTBW8MEQH5"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script> 
 </body>
 </html>

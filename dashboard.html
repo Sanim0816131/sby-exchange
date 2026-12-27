@@ -548,5 +548,86 @@ document.getElementById('sbyMenu').classList.toggle('open');
 document.getElementById('sbyOverlay').classList.toggle('open');
 };
 </script>
+ 
+<style>
+#sby-global-payments{margin:18px 0;padding:16px;background:#111c2d;border:1px solid #34445d;border-radius:14px;color:#fff}
+#sby-global-payments h3{margin-top:0}
+#sby-global-payments label{display:block;margin:12px 0 6px;color:#b8c5d8}
+#sby-global-payments select{width:100%;padding:13px;border-radius:8px;background:#091321;color:white;border:1px solid #52627a}
+#sby-global-payments button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;font-weight:bold;background:#e5b84b;color:#111}
+#sby-global-payments .locked{background:#39465a;color:#fff}
+#sby-global-payments .small{font-size:12px;color:#aab8ca;line-height:1.5}
+</style>
+
+<script>
+(function(){
+ const wallet=document.getElementById('wallet');
+ if(!wallet || document.getElementById('sby-global-payments')) return;
+
+ wallet.insertAdjacentHTML('beforeend', `
+ <div id="sby-global-payments">
+  <h3>🌍 Global Payments</h3>
+  <p class="small">Choose your deposit currency and payment method. Your account base currency is USD.</p>
+
+  <label>Deposit currency</label>
+  <select id="sbyCurrency">
+   <option value="USD">USD - US Dollar</option>
+   <option value="EUR">EUR - Euro</option>
+   <option value="GBP">GBP - British Pound</option>
+   <option value="NGN">NGN - Nigerian Naira</option>
+   <option value="GHS">GHS - Ghanaian Cedi</option>
+   <option value="XOF">XOF - West African CFA Franc</option>
+   <option value="XAF">XAF - Central African CFA Franc</option>
+   <option value="CAD">CAD - Canadian Dollar</option>
+   <option value="AUD">AUD - Australian Dollar</option>
+   <option value="INR">INR - Indian Rupee</option>
+   <option value="KES">KES - Kenyan Shilling</option>
+   <option value="ZAR">ZAR - South African Rand</option>
+  </select>
+
+  <label>Payment method</label>
+  <select id="sbyPaymentMethod">
+   <option>Bank Transfer</option>
+   <option>Visa / Mastercard</option>
+   <option>PayPal</option>
+   <option>Apple Pay / Google Pay</option>
+   <option>Mobile Money</option>
+   <option>Crypto Deposit</option>
+  </select>
+
+  <label>Deposit amount</label>
+  <input id="sbyDepositAmount" type="number" min="1" step="0.01"
+   placeholder="Enter amount"
+   style="width:100%;box-sizing:border-box;padding:13px;border-radius:8px;background:#091321;color:white;border:1px solid #52627a">
+
+  <button onclick="sbyDemoDeposit()">DEMO DEPOSIT</button>
+  <button class="locked" onclick="sbyLiveDeposit()">LIVE DEPOSIT - NOT YET CONNECTED</button>
+
+  <p class="small">Demo deposits are simulations only. Live deposits are unavailable until verified payment providers are integrated. Never send money to an address displayed as a placeholder.</p>
+  <div id="sbyPaymentMessage" class="small"></div>
+ </div>
+ `);
+})();
+
+function sbyDemoDeposit(){
+ const amount=Number(document.getElementById('sbyDepositAmount').value);
+ const currency=document.getElementById('sbyCurrency').value;
+ const method=document.getElementById('sbyPaymentMethod').value;
+ const message=document.getElementById('sbyPaymentMessage');
+
+ if(!Number.isFinite(amount)||amount<=0){
+  message.textContent='Please enter a valid amount.';
+  return;
+ }
+ message.textContent='DEMO ONLY: Simulated '+amount.toFixed(2)+' '+currency+
+ ' deposit using '+method+'. No money was received and no real balance was changed.';
+}
+
+function sbyLiveDeposit(){
+ document.getElementById('sbyPaymentMessage').textContent=
+ 'Live deposits are locked. A verified payment provider and secure backend must be connected first.';
+}
+</script>
+
 </body>
 </html>

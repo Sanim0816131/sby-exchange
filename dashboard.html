@@ -400,8 +400,12 @@ function go(id){
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
 
   if(id==='trade'||id==='futures'||id==='forex'){
-    setTimeout(initChart,100);
-  }
+  setTimeout(initChart,100);
+}
+
+if(id==='forex'){
+  setTimeout(loadForexData,500);
+}
 
   window.scrollTo(0,0);
 }

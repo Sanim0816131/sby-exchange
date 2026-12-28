@@ -316,12 +316,16 @@ const forexMount=document.getElementById('forexChartMount');
                 }
 function go(id){
   moveSharedChart(id);
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
- document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- if(id==='trade'||id==='futures'||id==='forex'){
- window.scrollTo(0,0);
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(id);
+  if(page)page.classList.add('active');
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+
+  if(id==='trade'||id==='futures'||id==='forex'){
+    setTimeout(initChart,100);
+  }
+
+  window.scrollTo(0,0);
 }
 
 function demoFeature(name){

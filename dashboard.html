@@ -809,4 +809,59 @@ sbySupabase
   });
 </script>
 </body>
+  <script>
+async function loadForexData(){
+  const pair = document.getElementById("forexPair").value;
+  const symbol = pair.slice(0,3) + "/" + pair.slice(3);
+
+  const label = document.getElementById("forexPairLabel");
+  label.textContent = pair + " — Loading...";
+
+  try {
+    const response = await fetch(
+      "https://ihvzsmmhizhmyyxxumzx.supabase.co/functions/v1/forex-data",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_NGEZxcrfgHwD6WiLlgg8AQ_Ymf5rqkW",
+          "Authorization": "Bearer sb_publishable_NGEZxcrfgHwD6WiLlgg8AQ_Ymf5rqkW"
+        },
+        body: JSON.stringify({
+          symbol: symbol,
+          interval: "5min"
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.values) {
+      throw new Error(data.message || data.error || "Market data unavailable");
+    }
+
+    label.textContent = pair + " — Live data connected";
+
+    const candles = data.values.reverse().map(item => ({
+      time: Math.floor(new Date(item.datetime).getTime() / 1000),
+      open: Number(item.open),
+      high: Number(item.high),
+      low: Number(item.low),
+      close: Number(item.close)
+    }));
+
+    if (candleSeries) {
+      candleSeries.setData(candles);
+      chart.timeScale().fitContent();
+    }
+  } catch(error) {
+    label.textContent = pair + " — " + error.message;
+  }
+}
+
+document.getElementById("forexPair").addEventListener(
+  "change",
+  loadForexData
+);
+      </script>
 </html>

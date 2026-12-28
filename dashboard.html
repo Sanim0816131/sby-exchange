@@ -834,7 +834,8 @@ async function loadForexData(){
   symbol: symbol,
   interval: "5min"
 })
-
+      }
+    );
     const data = await response.json();
 
     if (!response.ok || !data.values) {

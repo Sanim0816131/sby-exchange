@@ -878,7 +878,7 @@ async function demoOrder(){
       return;
     }
 
-    const panel = document.querySelector('.panel');
+    const panel = document.getElementById('orderSide').closest('.panel');
     const fields = panel.querySelectorAll('.field');
 
     const orderType = fields[0].value.toLowerCase();

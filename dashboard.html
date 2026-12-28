@@ -208,6 +208,59 @@ header .logo {
     <span class="tag">DEMO ONLY</span>
     <h3>Forex Market</h3>
     <p class="muted">Foreign exchange trading chart.</p>
+    <label for="forexPair">SELECT FOREX PAIR</label>
+<select id="forexPair" onchange="document.getElementById('forexPairLabel').textContent=this.value" style="width:100%;padding:12px;margin:10px 0;background:#101b2d;color:white;border:1px solid #34445e;border-radius:8px">
+  <optgroup label="Metals">
+    <option>XAUUSD</option>
+    <option>XAGUSD</option>
+  </optgroup>
+  <optgroup label="Major Pairs">
+    <option>EURUSD</option>
+    <option>GBPUSD</option>
+    <option>USDJPY</option>
+    <option>USDCHF</option>
+    <option>USDCAD</option>
+    <option>AUDUSD</option>
+    <option>NZDUSD</option>
+  </optgroup>
+  <optgroup label="Minor Pairs">
+    <option>EURGBP</option>
+    <option>EURJPY</option>
+    <option>GBPJPY</option>
+    <option>EURCHF</option>
+    <option>EURAUD</option>
+    <option>EURCAD</option>
+    <option>EURNZD</option>
+    <option>GBPCHF</option>
+    <option>GBPAUD</option>
+    <option>GBPCAD</option>
+    <option>GBPNZD</option>
+    <option>AUDJPY</option>
+    <option>AUDCAD</option>
+    <option>AUDCHF</option>
+    <option>AUDNZD</option>
+    <option>CADJPY</option>
+    <option>CADCHF</option>
+    <option>CHFJPY</option>
+    <option>NZDJPY</option>
+    <option>NZDCAD</option>
+    <option>NZDCHF</option>
+  </optgroup>
+  <optgroup label="Exotic Pairs">
+    <option>USDTRY</option>
+    <option>USDZAR</option>
+    <option>USDMXN</option>
+    <option>USDSGD</option>
+    <option>USDHKD</option>
+    <option>USDNOK</option>
+    <option>USDSEK</option>
+    <option>USDDKK</option>
+    <option>USDPLN</option>
+    <option>USDHUF</option>
+    <option>USDCNH</option>
+  </optgroup>
+</select>
+<h3 id="forexPairLabel">XAUUSD</h3>
     <div id="forexChartMount"></div>
     <div class="note">Forex prices and live trading are not connected yet.</div>
   </div>

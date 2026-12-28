@@ -455,7 +455,7 @@ function choosePair(pair){
  newPair();
 }
 function buildDemoData(){
- const base={"BTC/USDT":67420,"ETH/USDT":3520,"BNB/USDT":602,"SOL/USDT":145,"XRP/USDT":0.62}[currentPair]||100;
+ const base={"BTC/USDT":67420,"ETH/USDT":3520,"BNB/USDT":602,"SOL/USDT":145,"XRP/USDT":0.62,"ADA/USDT":0.45,"DOGE/USDT":0.16,"TRX/USDT":0.25,"AVAX/USDT":35,"LINK/USDT":18,"DOT/USDT":7,"TON/USDT":6,"SHIB/USDT":0.00002,"NEAR/USDT":5,"ATOM/USDT":9,"LTC/USDT":85,"BCH/USDT":400,"ETC/USDT":25,"UNI/USDT":12,"APT/USDT":10,"SUI/USDT":3,"FIL/USDT":5,"ARB/USDT":1,"OP/USDT":2,"INJ/USDT":25,"ICP/USDT":12,"RENDER/USDT":8,"PEPE/USDT":0.00001,"FET/USDT":1.5,"SEI/USDT":0.5}[currentPair]||100;
  let previous=base*0.985;
  const now=Math.floor(Date.now()/1000/900)*900;
  candleData=[];

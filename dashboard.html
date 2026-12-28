@@ -865,5 +865,54 @@ document.getElementById("forexPair").addEventListener(
   "change",
   loadForexData
 );
+  
+async function demoOrder(){
+  try {
+    const { data: { user }, error: authError } =
+      await sbySupabase.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const panel = document.querySelector('.panel');
+    const fields = panel.querySelectorAll('.field');
+
+    const orderType = fields[0].value.toLowerCase();
+    const amount = Number(fields[1].value);
+    const price = Number(
+      document.getElementById('lastPrice').textContent.replace(/,/g, '')
+    );
+
+    if (!amount || amount <= 0 || !price || price <= 0) {
+      alert("Enter a valid demo amount.");
+      return;
+    }
+
+    const quantity = amount / price;
+
+    const { error } = await sbySupabase
+      .from('demo_orders')
+      .insert({
+        user_id: user.id,
+        symbol: currentPair,
+        side: activeSide.toLowerCase(),
+        order_type: orderType,
+        quantity: quantity,
+        price: price,
+        status: 'pending'
+      });
+
+    if (error) throw error;
+
+    alert("Demo order saved successfully!");
+  } catch (error) {
+    alert("Order failed: " + error.message);
+  }
+}
+  
       </script>
 </html>

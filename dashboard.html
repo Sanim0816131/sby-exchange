@@ -124,46 +124,47 @@ header .logo {
    </select>
   </div>
 
-  <h3 style="margin-top:18px">Candlestick Chart</h3>
   
- 
+<h3 style="margin-top:18px">Candlestick Chart</h3>
 
-  <div class="muted">INDICATORS</div>
-  <div class="toolbar">
-   <button id="emaBtn" onclick="toggleIndicator('ema')">EMA</button>
-   <button id="smaBtn" onclick="toggleIndicator('sma')">SMA</button>
-   <button id="bbBtn" onclick="toggleIndicator('bb')">Bollinger</button>
-   <button id="rsiBtn" onclick="toggleIndicator('rsi')">RSI</button>
-   <button id="macdBtn" onclick="toggleIndicator('macd')">MACD</button>
-   <button id="volBtn" class="active" onclick="toggleIndicator('vol')">Volume</button>
-  </div>
+<div id="chart" class="chart"></div>
 
-  <div class="muted">DRAWING TOOLS</div>
-  <div class="toolbar">
-   <button onclick="drawTool('Horizontal level')">Horizontal line</button>
-   <button onclick="drawTool('Trendline')">Trendline</button>
-   <button onclick="drawTool('Fibonacci retracement')">Fibonacci</button>
-   <button onclick="drawTool('Text annotation')">Text</button>
-   <button onclick="drawTool('SMC zones')">SMC zones</button>
-   <button onclick="clearDrawings()">Clear</button>
-  </div>
+<div class="toolbar" id="timeframes">
+  <button data-t="1m">1m</button>
+  <button data-t="5m">5m</button>
+  <button data-t="15m" class="active">15m</button>
+  <button data-t="1h">1H</button>
+  <button data-t="4h">4H</button>
+  <button data-t="1d">1D</button>
+  <button data-t="1w">1W</button>
+</div>
 
-  <div id="chart" class="chart"></div>
-     <button data-t="1m">1m</button>
-   <button data-t="5m">5m</button>
-   <button data-t="15m" class="active">15m</button>
-   <button data-t="1h">1H</button>
-   <button data-t="4h">4H</button>
-   <button data-t="1d">1D</button>
-   <button data-t="1w">1W</button>
- </div>
-   <div class="toolbar" id="timeframes">
-  <div id="volumeChart" class="subchart"></div>
-  <div id="rsiChart" class="subchart hidden"></div>
-  <div id="macdChart" class="subchart hidden"></div>
-  <div id="chartMessage" class="muted"></div>
-  <div class="note">Demo candles are generated sample data, not live exchange prices. Drawing controls are demonstration tools; full interactive drawing and indicator calculations are not yet connected.</div>
- </div>
+<div class="muted">INDICATORS</div>
+<div class="toolbar">
+  <button id="emaBtn" onclick="toggleIndicator('ema')">EMA</button>
+  <button id="smaBtn" onclick="toggleIndicator('sma')">SMA</button>
+  <button id="bbBtn" onclick="toggleIndicator('bb')">Bollinger</button>
+  <button id="rsiBtn" onclick="toggleIndicator('rsi')">RSI</button>
+  <button id="macdBtn" onclick="toggleIndicator('macd')">MACD</button>
+  <button id="volBtn" class="active" onclick="toggleIndicator('vol')">Volume</button>
+</div>
+
+<div class="muted">DRAWING TOOLS</div>
+<div class="toolbar">
+  <button onclick="drawTool('Horizontal level')">Horizontal line</button>
+  <button onclick="drawTool('Trendline')">Trendline</button>
+  <button onclick="drawTool('Fibonacci retracement')">Fibonacci</button>
+  <button onclick="drawTool('Text annotation')">Text</button>
+  <button onclick="drawTool('SMC zones')">SMC zones</button>
+  <button onclick="clearDrawings()">Clear</button>
+</div>
+
+<div id="volumeChart" class="subchart"></div>
+<div id="rsiChart" class="subchart hidden"></div>
+<div id="macdChart" class="subchart hidden"></div>
+<div id="chartMessage" class="muted"></div>
+<div class="note">Demo candles are generated sample data, not live exchange prices. Drawing controls are demonstration tools; full interactive drawing and indicator calculations are not yet connected.</div>
+
 
  <div class="panel">
   <h3>Spot Order Panel · Demo</h3>

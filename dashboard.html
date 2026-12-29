@@ -327,7 +327,36 @@ header .logo {
   </optgroup>
 </select>
 <h3 id="forexPairLabel">XAUUSD</h3>
-    <div id="forexChartMount"></div>
+    <div class="panel">
+  <div class="row">
+    <button onclick="setForexTimeframe('1min')">1m</button>
+    <button onclick="setForexTimeframe('5min')">5m</button>
+    <button onclick="setForexTimeframe('15min')">15m</button>
+    <button onclick="setForexTimeframe('1h')">1h</button>
+    <button onclick="setForexTimeframe('4h')">4h</button>
+    <button onclick="setForexTimeframe('1day')">1d</button>
+  </div>
+
+  <div class="row">
+    <select id="forexDrawingTool" class="field">
+      <option value="">Drawing tools</option>
+      <option>Trendline</option>
+      <option>Horizontal Line</option>
+      <option>Fibonacci</option>
+    </select>
+
+    <select id="forexIndicator" class="field">
+      <option value="">Indicators</option>
+      <option>EMA</option>
+      <option>SMA</option>
+      <option>RSI</option>
+      <option>MACD</option>
+      <option>Bollinger Bands</option>
+    </select>
+  </div>
+
+  <div id="forexChartMount"></div>
+</div>
     <div class="panel" id="forexTradingPanel">
   <h3>Forex Trading</h3>
 

@@ -295,6 +295,40 @@ header .logo {
 </select>
 <h3 id="forexPairLabel">XAUUSD</h3>
     <div id="forexChartMount"></div>
+    <div class="panel" id="forexTradingPanel">
+  <h3>Forex Trading</h3>
+
+  <div class="muted">Live Market Prices</div>
+
+  <div class="row">
+    <div>
+      <small>BUY</small>
+      <h2 id="forexBuyPrice">--</h2>
+    </div>
+    <div>
+      <small>SELL</small>
+      <h2 id="forexSellPrice">--</h2>
+    </div>
+  </div>
+
+  <p>Spread: <span id="forexSpread">--</span></p>
+
+  <label>Order Amount</label>
+  <input id="forexAmount" type="number" value="100" min="1">
+
+  <label>Stop Loss</label>
+  <input id="forexStopLoss" type="number" placeholder="Optional">
+
+  <label>Take Profit</label>
+  <input id="forexTakeProfit" type="number" placeholder="Optional">
+
+  <div class="row">
+    <button id="forexLongBtn">LONG / BUY</button>
+    <button id="forexShortBtn">SHORT / SELL</button>
+  </div>
+
+  <p class="muted">Demo trading only</p>
+</div>
     <div class="note">Forex prices and live trading are not connected yet.</div>
   </div>
 </section>
@@ -893,7 +927,24 @@ async function loadForexData(){
 
 forexCandleData = candles;
 forexCandleSeries.setData(candles);
+const lastCandle = candles[candles.length - 1];
 
+if (lastCandle) {
+  const digits = symbol.includes("JPY") ? 3 :
+                 symbol.includes("XAU") ? 2 : 5;
+
+  const demoSpread = symbol.includes("JPY") ? 0.02 :
+                     symbol.includes("XAU") ? 0.30 : 0.0002;
+
+  document.getElementById("forexBuyPrice").textContent =
+    (lastCandle.close + demoSpread / 2).toFixed(digits);
+
+  document.getElementById("forexSellPrice").textContent =
+    (lastCandle.close - demoSpread / 2).toFixed(digits);
+
+  document.getElementById("forexSpread").textContent =
+    demoSpread.toFixed(digits);
+}
 if (forexVolumeSeries) {
   forexVolumeSeries.setData(candles.map(c => ({
     time: c.time,

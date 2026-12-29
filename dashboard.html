@@ -51,6 +51,59 @@ header .logo {
   white-space: nowrap;
 }
 </style>
+ /* SBY Professional Trading Interface */
+.sby-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 7px 0;
+  scrollbar-width: none;
+}
+
+.sby-tool-row button {
+  flex: 0 0 auto;
+  min-width: 38px;
+  padding: 8px 10px;
+  border: 1px solid #293447;
+  border-radius: 7px;
+  background: #182334;
+  color: #c7d2e2;
+  font-size: 12px;
+}
+
+.sby-tool-row button.active {
+  background: #263c35;
+  color: #16c784;
+  border-color: #16c784;
+}
+
+.sby-trade-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sby-trade-actions button,
+.sby-trade-actions input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 25px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.sby-buy {
+  background: #16c784;
+  color: white;
+}
+
+.sby-sell {
+  background: #ea3943;
+  color: white;
+} 
 </head>
 <body>
 

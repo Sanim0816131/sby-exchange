@@ -192,20 +192,53 @@ header .logo {
 <div class="note">Demo candles are generated sample data, not live exchange prices. Drawing controls are demonstration tools; full interactive drawing and indicator calculations are not yet connected.</div>
 
 
- <div class="panel">
-  <h3>Spot Order Panel · Demo</h3>
+<div class="panel" id="forexTradingPanel">
+  <h3>Forex Order Panel · Demo</h3>
+
   <div class="row">
-   <button class="active" onclick="orderSide('Buy',this)">Buy</button>
-   <button onclick="orderSide('Sell',this)">Sell</button>
+    <button class="active" id="forexBuyTab" onclick="forexOrderSide('Buy',this)">Buy</button>
+    <button id="forexSellTab" onclick="forexOrderSide('Sell',this)">Sell</button>
   </div>
-  <p class="muted" id="orderSide">Buy BTC</p>
+
+  <p class="muted" id="forexOrderSide">Buy EUR/USD</p>
+
+  <div class="row">
+    <div>
+      <p class="muted">BUY PRICE</p>
+      <h3 id="forexBuyPrice">--</h3>
+    </div>
+    <div>
+      <p class="muted">SELL PRICE</p>
+      <h3 id="forexSellPrice">--</h3>
+    </div>
+  </div>
+
+  <p class="muted">Spread: <span id="forexSpread">--</span></p>
+
   <label class="muted">Order type</label>
-  <select class="field"><option>Market</option><option>Limit</option><option>Stop Limit</option></select>
+  <select class="field" id="forexOrderType">
+    <option>Market</option>
+    <option>Limit</option>
+    <option>Stop Limit</option>
+  </select>
+
   <p class="muted">Amount (USDT)</p>
-  <input class="field" type="number" placeholder="Enter demo amount">
-  <button class="gold action" onclick="demoOrder()">Preview demo order</button>
-  <p class="muted">No real orders can be placed.</p>
- </div>
+  <input class="field" id="forexAmount"
+         type="number" value="100" min="1">
+
+  <p class="muted">Stop Loss</p>
+  <input class="field" id="forexStopLoss"
+         type="number" placeholder="Optional">
+
+  <p class="muted">Take Profit</p>
+  <input class="field" id="forexTakeProfit"
+         type="number" placeholder="Optional">
+<button class="gold action" id="forexPreviewBtn" onclick="forexDemoOrder()">
+    Preview Demo Order
+  </button>
+
+  <p class="muted">Demo trading only. No real orders.</p>
+</div>
 </section>
 
 <section id="futures" class="page">
@@ -460,12 +493,48 @@ function demoFeature(name){
 function demoOrder(){
  alert("Demo only: no real order has been submitted.");
 }
+  function forexDemoOrder(){
+  const pair = document.getElementById('forexPair').value;
+  const amount = Number(document.getElementById('forexAmount').value);
+  const side = document.getElementById('forexOrderSide').textContent;
+  const orderType = document.getElementById('forexOrderType').value;
+  const stopLoss = document.getElementById('forexStopLoss').value;
+  const takeProfit = document.getElementById('forexTakeProfit').value;
+
+  if(!amount || amount <= 0){
+    alert("Enter a valid demo amount.");
+    return;
+  }
+
+  alert(
+    "SBY Forex Demo Order\n\n" +
+    "Pair: " + pair + "\n" +
+    "Side: " + side + "\n" +
+    "Order: " + orderType + "\n" +
+    "Amount: " + amount + " USDT\n" +
+    "Stop Loss: " + (stopLoss || "Not set") + "\n" +
+    "Take Profit: " + (takeProfit || "Not set") +
+    "\n\nDemo only. No real order submitted."
+  );
+  }
 function orderSide(side,button){
  activeSide=side;
  document.getElementById('orderSide').textContent=side+" "+currentPair.split('/')[0];
  button.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
  button.classList.add('active');
 }
+  function forexOrderSide(side,button){
+  const pair = document.getElementById('forexPair').value;
+  const symbol = pair.slice(0,3)+"/"+pair.slice(3);
+
+  document.getElementById('forexOrderSide').textContent =
+    side + " " + symbol;
+
+  button.parentElement.querySelectorAll('button')
+    .forEach(b=>b.classList.remove('active'));
+
+  button.classList.add('active');
+  }
 function drawTool(name){
  document.getElementById('chartMessage').textContent=name+" selected. Full drawing interaction will be added in a later version.";
 }

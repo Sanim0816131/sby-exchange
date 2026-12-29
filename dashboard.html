@@ -377,6 +377,10 @@ let currentPair="BTC/USDT";
 let currentTimeframe="15m";
 let indicators={vol:true,ema:false,sma:false,bb:false,rsi:false,macd:false};
 let candleData=[];
+  let forexChart=null;
+let forexCandleSeries=null;
+let forexVolumeSeries=null;
+let forexCandleData=[];
 let spotChartParent=null;
 let spotChartNext=null;
 
@@ -404,7 +408,7 @@ function go(id){
   if(page)page.classList.add('active');
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
 
-  if(id==='trade'||id==='futures'||id==='forex'){
+  if(id==='trade'||id==='futures'){
   setTimeout(initChart,100);
 }
 
@@ -820,6 +824,31 @@ sbySupabase
 
   <script>
 async function loadForexData(){
+  if (!forexChart) {
+  const forexContainer = document.getElementById("forexChartMount");
+
+  if (!forexContainer || !window.LightweightCharts) {
+    throw new Error("Forex chart container or library not ready");
+  }
+
+  forexChart = makeChart(forexContainer, 350);
+
+  forexCandleSeries = forexChart.addCandlestickSeries({
+    upColor: "#16c784",
+    downColor: "#ea3943",
+    borderUpColor: "#16c784",
+    borderDownColor: "#ea3943",
+    wickUpColor: "#16c784",
+    wickDownColor: "#ea3943"
+  });
+
+  forexVolumeSeries = forexChart.addHistogramSeries({
+    priceFormat: { type: "volume" },
+    priceScaleId: "volume",
+    lastValueVisible: false,
+    priceLineVisible: false
+  });
+    }
   const pair = document.getElementById("forexPair").value;
   const symbol = pair.slice(0,3) + "/" + pair.slice(3);
 
@@ -857,15 +886,15 @@ async function loadForexData(){
       close: Number(item.close)
     }));
 
-    if (!candleSeries || !chart) {
+    if (!forexCandleSeries || !forexChart) {
   throw new Error("Chart is not ready");
 }
 
-candleData = candles;
-candleSeries.setData(candles);
+forexCandleData = candles;
+forexCandleSeries.setData(candles);
 
-if (volumeSeries) {
-  volumeSeries.setData(candles.map(c => ({
+if (forexVolumeSeries) {
+  forexVolumeSeries.setData(candles.map(c => ({
     time: c.time,
     value: Math.round(100 + Math.abs(c.close - c.open) * 10000),
     color: c.close >= c.open
@@ -873,8 +902,10 @@ if (volumeSeries) {
       : "rgba(234,57,67,.55)"
   })));
 }
-
-chart.timeScale().fitContent();
+forexChart.priceScale('volume').applyOptions({
+  scaleMargins: { top: 0.8, bottom: 0 }
+});
+forexChart.timeScale().fitContent();
   } catch(error) {
     label.textContent = pair + " — " + error.message;
   }

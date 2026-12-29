@@ -1016,22 +1016,6 @@ if (lastCandle) {
 }
 const lastCandle = candles[candles.length - 1];
 
-if (lastCandle) {
-  const digits = symbol.includes("JPY") ? 3 :
-                 symbol.includes("XAU") ? 2 : 5;
-
-  const demoSpread = symbol.includes("JPY") ? 0.02 :
-                     symbol.includes("XAU") ? 0.30 : 0.0002;
-
-  document.getElementById("forexBuyPrice").textContent =
-    (lastCandle.close + demoSpread / 2).toFixed(digits);
-
-  document.getElementById("forexSellPrice").textContent =
-    (lastCandle.close - demoSpread / 2).toFixed(digits);
-
-  document.getElementById("forexSpread").textContent =
-    demoSpread.toFixed(digits);
-}
 if (forexVolumeSeries) {
   forexVolumeSeries.setData(candles.map(c => ({
     time: c.time,

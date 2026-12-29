@@ -1014,7 +1014,6 @@ if (lastCandle) {
   document.getElementById("forexSpread").textContent =
     demoSpread.toFixed(digits);
 }
-const lastCandle = candles[candles.length - 1];
 
 if (forexVolumeSeries) {
   forexVolumeSeries.setData(candles.map(c => ({

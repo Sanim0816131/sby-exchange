@@ -114,42 +114,76 @@ header .logo {
 
 <main>
 
+
 <section id="home" class="page active">
- <h2>Home Dashboard</h2>
+
  <div class="panel">
-  <div class="muted">Estimated account balance · DEMO</div>
+  <div class="row" style="justify-content:space-between">
+   <h2>◆ SBY EXCHANGE</h2>
+   <span class="muted">DEMO ACCOUNT</span>
+  </div>
+  <p class="muted">Total Estimated Assets (USD)</p>
   <div class="price">$10,000.00</div>
-  <span class="muted">Sample balance only — not real funds</span>
+  <p class="muted">≈ 0.148 BTC</p>
   <div class="row" style="margin-top:15px">
-   <button onclick="go('wallet')">Deposit</button>
+   <button class="gold" onclick="go('wallet')">Deposit</button>
    <button onclick="go('wallet')">Withdraw</button>
-   <button class="gold" onclick="go('trade')">Trade</button>
+   <button onclick="go('wallet')">Transfer</button>
   </div>
+  <p class="muted">Demo balance only — not real funds.</p>
  </div>
+
  <div class="grid">
-  <div class="stat">Spot account<b>Demo</b></div>
-  <div class="stat">Futures account<b>Demo</b></div>
-  <div class="stat">Markets<b>Sample data</b></div>
-  <div class="stat">Security<b>Firebase</b></div>
+  <button onclick="go('markets')">📊 Markets</button>
+  <button onclick="go('trade')">💱 Spot</button>
+  <button onclick="go('futures')">📈 Futures</button>
+  <button onclick="go('forex')">🌍 Forex</button>
+  <button onclick="go('p2p')">🤝 P2P</button>
+  <button onclick="go('ai')">🤖 AI SMC</button>
  </div>
- <div class="panel" style="margin-top:13px">
-  <h3>Popular markets</h3>
-  <div class="listrow">BTC/USDT <b>67,420.50 <span class="green">+1.8%</span></b></div>
-  <div class="listrow">ETH/USDT <b>3,520.20 <span class="green">+0.9%</span></b></div>
-  <div class="listrow">BNB/USDT <b>602.40 <span class="red">-0.3%</span></b></div>
-  <button class="action" onclick="go('markets')">Explore markets</button>
- </div>
- <div class="panel">
-  <h3>Trading services</h3>
-  <div class="grid">
-   <button onclick="go('trade')">Spot Trading</button>
-   <button onclick="go('futures')">Futures</button>
-    <button onclick="go('forex')">Forex</button>
-   <button onclick="go('ai')">AI SMC</button>
-   <button onclick="go('p2p')">P2P Market</button>
+
+ <div class="panel" style="margin-top:15px">
+  <h3>Market Overview</h3>
+  <div class="row" style="justify-content:space-between">
+   <span class="muted">Popular Markets</span>
+   <button onclick="go('markets')">More →</button>
+  </div>
+  <div class="listrow">
+   BTC/USDT
+   <b>67,420.50 <span class="green">+1.8%</span></b>
+  </div>
+  <div class="listrow">
+   ETH/USDT
+   <b>3,520.20 <span class="green">+0.9%</span></b>
+  </div>
+  <div class="listrow">
+   BNB/USDT
+   <b>602.40 <span class="red">-0.3%</span></b>
+  </div>
+  <div class="listrow">
+   SOL/USDT
+   <b>145.20 <span class="green">+2.4%</span></b>
   </div>
  </div>
+
+ <div class="panel">
+  <h3>Trade on SBY Exchange</h3>
+  <p class="muted">Explore crypto, Forex and professional trading tools.</p>
+  <button class="gold" onclick="go('trade')">
+   Start Trading →
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>My Accounts</h3>
+  <div class="listrow">Spot Account <b>Demo</b></div>
+  <div class="listrow">Futures Account <b>Demo</b></div>
+  <div class="listrow">Forex Account <b>Demo</b></div>
+  <div class="listrow">Security <b>Firebase</b></div>
+ </div>
+
 </section>
+
 
 <section id="markets" class="page">
  <h2>Markets</h2>
